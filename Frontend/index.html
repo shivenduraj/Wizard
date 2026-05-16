@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizard – AI Powered E-Commerce | Big Sale 50% OFF</title>
+    <meta name="description" content="Wizard is India's AI-powered e-commerce platform offering Men's, Women's, Electronics and Shoes at best prices. Free delivery above ₹499.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="wizard-enhanced.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- ===================== TOAST NOTIFICATIONS ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <img src="images/svlogo.png" alt="Wizard Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="logo-text" style="display:none">Wizard</span>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-link">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </a>
+        <a href="login.html" class="nav-link" id="auth-link">
+            <i class="fas fa-user-circle"></i>
+            <span id="auth-label">Login</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero" id="hero">
+    <div class="hero-text" data-aos="fade-right">
+        <span class="hero-tag">Limited Time Offer</span>
+        <h1>Big Sale</h1>
+        <h2><span>50% OFF</span></h2>
+        <p>New Arrivals – Shop the Latest Trends!</p>
+        <div class="hero-btns">
+            <a href="shop.html"><button class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></button></a>
+            <a href="men.html"><button class="btn-ghost">Explore Men</button></a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><strong>50K+</strong><span>Products</span></div>
+            <div class="stat"><strong>1L+</strong><span>Customers</span></div>
+            <div class="stat"><strong>4.8★</strong><span>Rating</span></div>
+        </div>
+    </div>
+
+    <div class="hero-image" data-aos="fade-left">
+        <img src="images/jacket.png" alt="Sale Image">
+    </div>
+
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="WhatsApp Video 2026-04-09 at 9.17.18 AM.mp4" type="video/mp4">
+    </video>
+</section>
+
+<!-- ===================== OFFERS BANNER ===================== -->
+<div class="offers-banner">
+    <div class="offer-item"><i class="fas fa-truck"></i> Free Delivery above ₹499</div>
+    <div class="offer-item"><i class="fas fa-undo"></i> 7-Day Easy Returns</div>
+    <div class="offer-item"><i class="fas fa-shield-alt"></i> Secure Payments</div>
+    <div class="offer-item"><i class="fas fa-headset"></i> 24/7 AI Support</div>
+    <div class="offer-item"><i class="fas fa-tag"></i> Best Price Guarantee</div>
+</div>
+
+<!-- ===================== CATEGORIES SECTION ===================== -->
+<section class="categories" id="categories">
+    <div class="section-header">
+        <h2>Shop by Category</h2>
+        <p>Explore our wide range of premium collections</p>
+    </div>
+
+    <div class="categories-grid">
+        <a href="men.html" class="category-card" data-aos="fade-up" data-delay="0">
+            <div class="cat-img-wrap">
+                <img src="images/men.jpeg" alt="Men's Collection">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-male"></i> Men</h3>
+            <p>Shirts, T-Shirts, Shoes & More</p>
+        </a>
+
+        <a href="women.html" class="category-card" data-aos="fade-up" data-delay="100">
+            <div class="cat-img-wrap">
+                <img src="images/women.jpeg" alt="Women's Collection">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-female"></i> Women</h3>
+            <p>Sarees, Dresses, Jewellery & More</p>
+        </a>
+
+        <a href="electronics.html" class="category-card" data-aos="fade-up" data-delay="200">
+            <div class="cat-img-wrap">
+                <img src="images/electronics.jpeg" alt="Electronics">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-laptop"></i> Electronics</h3>
+            <p>Mobiles, Laptops, Gadgets & More</p>
+        </a>
+
+        <a href="shop.html" class="category-card" data-aos="fade-up" data-delay="300">
+            <div class="cat-img-wrap">
+                <img src="images/running shoes.jpeg" alt="Shoes">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-shoe-prints"></i> Shoes</h3>
+            <p>Sports, Casual, Formal & More</p>
+        </a>
+    </div>
+</section>
+
+<!-- ===================== FEATURED PRODUCTS ===================== -->
+<section class="featured" id="featured">
+    <div class="section-header">
+        <h2>⭐ Featured Products</h2>
+        <p>Hand-picked bestsellers just for you</p>
+        <a href="shop.html" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="product-container" id="featured-products">
+        <!-- Static products (shown when DB is offline) -->
+        <div class="product-card" data-aos="fade-up">
+            <div class="product-img-wrap">
+                <img src="images/smart watch.jpeg" alt="Smart Watch">
+                <span class="prod-badge">BESTSELLER</span>
+                <button class="wishlist-btn" onclick="addToWishlist(1)"><i class="far fa-heart"></i></button>
+                <div class="quick-actions">
+                    <button class="quick-view-btn" onclick="showToast('Smart Watch - ₹2,499', 'info')">Quick View</button>
+                </div>
+            </div>
+            <div class="prod-info">
+                <h3>Smart Watch Pro</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-count">(245)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹2,499</span>
+                    <span class="orig-price">₹3,499</span>
+                    <span class="discount-badge">29% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(1, 'Smart Watch Pro', 2499)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-delay="100">
+            <div class="product-img-wrap">
+                <img src="images/running shoes.jpeg" alt="Running Shoes">
+                <span class="prod-badge hot">HOT</span>
+                <button class="wishlist-btn" onclick="addToWishlist(2)"><i class="far fa-heart"></i></button>
+                <div class="quick-actions">
+                    <button class="quick-view-btn" onclick="showToast('Running Shoes - ₹1,999', 'info')">Quick View</button>
+                </div>
+            </div>
+            <div class="prod-info">
+                <h3>Running Sports Shoes</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-count">(156)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹1,999</span>
+                    <span class="orig-price">₹2,999</span>
+                    <span class="discount-badge">40% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(2, 'Running Sports Shoes', 1999)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-delay="200">
+            <div class="product-img-wrap">
+                <img src="images/electronics.jpeg" alt="Headphones">
+                <span class="prod-badge new">NEW</span>
+                <button class="wishlist-btn" onclick="addToWishlist(3)"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="prod-info">
+                <h3>Wireless Headphones</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐⭐</span>
+                    <span class="rating-count">(189)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹1,799</span>
+                    <span class="orig-price">₹2,499</span>
+                    <span class="discount-badge">28% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(3, 'Wireless Headphones', 1799)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-delay="300">
+            <div class="product-img-wrap">
+                <img src="images/handbag.jpeg" alt="Handbag">
+                <button class="wishlist-btn" onclick="addToWishlist(4)"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="prod-info">
+                <h3>Stylish Handbag</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-count">(98)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹2,299</span>
+                    <span class="orig-price">₹2,999</span>
+                    <span class="discount-badge">23% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(4, 'Stylish Handbag', 2299)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-delay="100">
+            <div class="product-img-wrap">
+                <img src="images/glasses.jpeg" alt="Glasses">
+                <span class="prod-badge" style="background:#6c63ff">TRENDING</span>
+                <button class="wishlist-btn" onclick="addToWishlist(5)"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="prod-info">
+                <h3>Premium Sunglasses</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐</span>
+                    <span class="rating-count">(67)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹1,299</span>
+                    <span class="orig-price">₹1,799</span>
+                    <span class="discount-badge">28% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(5, 'Premium Sunglasses', 1299)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-delay="200">
+            <div class="product-img-wrap">
+                <img src="images/mobile.jpeg" alt="Mobiles">
+                <span class="prod-badge new">5G</span>
+                <button class="wishlist-btn" onclick="addToWishlist(6)"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="prod-info">
+                <h3>Smartphone 5G</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-count">(312)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹11,299</span>
+                    <span class="orig-price">₹14,999</span>
+                    <span class="discount-badge">25% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(6, 'Smartphone 5G', 11299)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-delay="300">
+            <div class="product-img-wrap">
+                <img src="images/earings.jpeg" alt="Earrings">
+                <span class="prod-badge hot">POPULAR</span>
+                <button class="wishlist-btn" onclick="addToWishlist(7)"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="prod-info">
+                <h3>Gold Earrings</h3>
+                <div class="prod-rating">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-count">(167)</span>
+                </div>
+                <div class="prod-price">
+                    <span class="price">₹899</span>
+                    <span class="orig-price">₹1,299</span>
+                    <span class="discount-badge">31% OFF</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCartStatic(7, 'Gold Earrings', 899)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section class="why-us">
+    <div class="section-header">
+        <h2>Why Choose Wizard?</h2>
+        <p>We make shopping easy, secure, and fun</p>
+    </div>
+    <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🚀</div><h3>Fast Delivery</h3><p>2-5 days delivery across India. Free above ₹499</p></div>
+        <div class="why-card"><div class="why-icon">🔒</div><h3>Secure Payments</h3><p>100% secure UPI, Cards, COD all accepted</p></div>
+        <div class="why-card"><div class="why-icon">🔄</div><h3>Easy Returns</h3><p>7-day hassle-free returns & exchange policy</p></div>
+        <div class="why-card"><div class="why-icon">🤖</div><h3>AI Assistant</h3><p>24/7 AI chatbot for instant shopping help</p></div>
+        <div class="why-card"><div class="why-icon">🎯</div><h3>Best Prices</h3><p>Guaranteed lowest prices with flash deals daily</p></div>
+        <div class="why-card"><div class="why-icon">📦</div><h3>Live Tracking</h3><p>Real-time order tracking from seller to doorstep</p></div>
+    </div>
+</section>
+
+<!-- ===================== FLASH SALE ===================== -->
+<section class="flash-sale" id="flash-sale">
+    <div class="section-header">
+        <h2>⚡ Flash Sale — Ends Today</h2>
+        <p>Grab these deals before they're gone</p>
+    </div>
+    <div class="flash-grid">
+        <div class="flash-card">
+            <div class="flash-ribbon">40% OFF</div>
+            <div class="flash-img"><img src="images/smart watch.jpeg" alt="Smart Watch"></div>
+            <div class="flash-info">
+                <h3>Smart Watch Pro</h3>
+                <div class="flash-timer"><span id="ft-h1">05</span><span>:</span><span id="ft-m1">23</span><span>:</span><span id="ft-s1">47</span></div>
+                <div class="flash-price"><span class="now">₹2,099</span><span class="was">₹3,499</span></div>
+                <button class="add-cart-btn" onclick="addToCartStatic(101, 'Smart Watch Pro', 2099)" style="margin-top:10px">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="flash-card">
+            <div class="flash-ribbon">50% OFF</div>
+            <div class="flash-img"><img src="images/running shoes.jpeg" alt="Running Shoes"></div>
+            <div class="flash-info">
+                <h3>Running Sports Shoes</h3>
+                <div class="flash-timer"><span id="ft-h2">05</span><span>:</span><span id="ft-m2">23</span><span>:</span><span id="ft-s2">47</span></div>
+                <div class="flash-price"><span class="now">₹1,499</span><span class="was">₹2,999</span></div>
+                <button class="add-cart-btn" onclick="addToCartStatic(102, 'Running Sports Shoes', 1499)" style="margin-top:10px">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="flash-card">
+            <div class="flash-ribbon">35% OFF</div>
+            <div class="flash-img"><img src="images/mobile.jpeg" alt="Smartphone"></div>
+            <div class="flash-info">
+                <h3>Smartphone 5G</h3>
+                <div class="flash-timer"><span id="ft-h3">05</span><span>:</span><span id="ft-m3">23</span><span>:</span><span id="ft-s3">47</span></div>
+                <div class="flash-price"><span class="now">₹9,749</span><span class="was">₹14,999</span></div>
+                <button class="add-cart-btn" onclick="addToCartStatic(103, 'Smartphone 5G', 9749)" style="margin-top:10px">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="flash-card">
+            <div class="flash-ribbon">30% OFF</div>
+            <div class="flash-img"><img src="images/handbag.jpeg" alt="Handbag"></div>
+            <div class="flash-info">
+                <h3>Stylish Handbag</h3>
+                <div class="flash-timer"><span id="ft-h4">05</span><span>:</span><span id="ft-m4">23</span><span>:</span><span id="ft-s4">47</span></div>
+                <div class="flash-price"><span class="now">₹1,609</span><span class="was">₹2,299</span></div>
+                <button class="add-cart-btn" onclick="addToCartStatic(104, 'Stylish Handbag', 1609)" style="margin-top:10px">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Wizard</h3>
+            <p>India's AI-powered e-commerce platform offering the latest in fashion, electronics, and lifestyle products.</p>
+            <p><i class="fas fa-phone"></i> +91 7348016634</p>
+            <p><i class="fas fa-envelope"></i> support@wizardstore.in</p>
+            <p><i class="fas fa-map-marker-alt"></i> Gorakhpur, Uttar Pradesh, India</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Shop</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">All Products</a></p>
+            <p><a href="men.html">Men's Collection</a></p>
+            <p><a href="women.html">Women's Collection</a></p>
+            <p><a href="electronics.html">Electronics</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Help</h3>
+            <p><a href="contact.html">Help Center</a></p>
+            <p><a href="contact.html">Contact Support</a></p>
+            <p><a href="#">Shipping & Returns</a></p>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms & Conditions</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Stay Updated</h3>
+            <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+            <div class="newsletter-bar">
+                <input type="email" placeholder="Your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Wizard E-Commerce. All Rights Reserved.</p>
+        <div class="payment-methods">
+            <span>💳 UPI</span>
+            <span>💰 COD</span>
+            <span>🏦 NetBanking</span>
+            <span>💳 Cards</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ===================== AI CHATBOT ===================== -->
+<div class="ai-bubble" onclick="toggleChat()" id="ai-bubble" title="Chat with AI Assistant">
+    <div class="ai-icon-glow"></div>
+    <div class="ai-icon">🤖</div>
+    <span>Ask Wizzy</span>
+    <div class="chat-dot"></div>
+</div>
+
+<div class="ai-chatbox" id="chatbox">
+    <div class="ai-header">
+        <div class="ai-header-info">
+            <div class="ai-avatar">🤖</div>
+            <div>
+                <strong>Wizzy AI</strong>
+                <small>Always here to help</small>
+            </div>
+        </div>
+        <div class="ai-header-actions">
+            <button onclick="clearChat()" title="Clear chat"><i class="fas fa-trash"></i></button>
+            <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <div class="ai-body" id="chat-messages">
+        <div class="bot-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-content">
+                👋 Hi! I'm <strong>Wizzy</strong>, your AI shopping assistant!<br><br>
+                I can help you with:<br>
+                • 📦 Track your order<br>
+                • 🛍️ Product recommendations<br>
+                • 🔄 Returns & refunds<br>
+                • 💳 Payment info<br><br>
+                What can I help you with? 😊
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-suggestions">
+        <button onclick="sendQuickMsg('Where is my order?')">📦 Track Order</button>
+        <button onclick="sendQuickMsg('Suggest shoes under ₹2000')">👟 Shoe Suggestions</button>
+        <button onclick="sendQuickMsg('What is the return policy?')">🔄 Returns</button>
+    </div>
+
+    <div class="ai-footer">
+        <input type="text" id="chat-input" placeholder="Type your message..." 
+               onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()" id="send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="wizard-main.js"></script>
+</body>
+</html>

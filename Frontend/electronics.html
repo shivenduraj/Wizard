@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electronics – Wizard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="electronics.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="wizard-enhanced.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    
+<!-- ===================== TOAST NOTIFICATIONS ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <span class="logo-text">🧙 Wizard</span>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <a href="login.html" class="nav-link" id="auth-link">
+            <i class="fas fa-user-circle"></i>
+            <span id="auth-label">Login</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="about.html" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span>About</span>
+        </a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
+
+    <!-- Electronics Hero Section -->
+    <section class="electronics-hero">
+        <div class="hero-content">
+            <h1>Electronics Collection</h1>
+            <p>Upgrade Your Tech With Latest Innovations</p>
+        </div>
+    </section>
+
+    <!-- Electronics Products -->
+    <section class="category-section">
+        <h2 class="category-title">Top Gadgets</h2>
+
+        <div class="products">
+
+           <div class="product-card">
+    <span class="badge">15% OFF</span>
+    <img src="electronicssec/Efan/1e2d8fe9dd95d14f52707b9ae2f8159e.jpg">
+    <h3>High Speed Ceiling Fan</h3>
+            <p class="price">₹2199</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9256, `High Speed Ceiling Fan`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    
+    <img src="electronicssec/Efan/1f9e6b30f4519610fe53a0e4b15fe7f2.jpg">
+    <h3>Energy Saving Ceiling Fan</h3>
+            <p class="price">₹2499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6009, `Energy Saving Ceiling Fan`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Efan/03f58de3e61db735a707821e1c77dab4.jpg">
+    <h3>Smart Remote Control Fan</h3>
+            <p class="price">₹3599</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4083, `Smart Remote Control Fan`, 3599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">25% OFF</span>
+    <img src="electronicssec/Efan/41f3a319069cad1be716be9dc60768e1.jpg">
+    <h3>BLDC Low Power Fan</h3>
+            <p class="price">₹3999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5546, `BLDC Low Power Fan`, 3999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    
+    <img src="electronicssec/Efan/1046daa5ffcf16ed2213986988b5bc07.jpg">
+    <h3>Decorative Designer Fan</h3>
+            <p class="price">₹3299</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4218, `Decorative Designer Fan`, 3299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    
+    <img src="electronicssec/Efan/acb9346bee0f37b73c3f575d537b3f46.jpg">
+    <h3>High Air Delivery Fan</h3>
+            <p class="price">₹2799</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2122, `High Air Delivery Fan`, 2799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">LIMITED</span>
+    <img src="electronicssec/Efan/ca9726c87c2aa6f8a245f20d79ea234d.jpg">
+    <h3>Premium Silent Fan</h3>
+            <p class="price">₹4599</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5056, `Premium Silent Fan`, 4599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">18% OFF</span>
+    <img src="electronicssec/Efan/e2515d38c923040e744550b4ef646ecc.jpg">
+    <h3>Wall Mount Fan</h3>
+            <p class="price">₹1899</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(541, `Wall Mount Fan`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    
+    <img src="electronicssec/Efan/e33541578d93bd1507b84a2c085e84a5.jpg">
+    <h3>Portable Table Fan</h3>
+            <p class="price">₹1499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9051, `Portable Table Fan`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+<div class="product-card">
+    <span class="badge">20% OFF</span>
+    <img src="electronicssec/Efridge/4ce7b4b36f18b3167e89de5b489e2e3e.jpg">
+    <h3>Single Door Refrigerator 190L</h3>
+            <p class="price">₹14999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(348, `Single Door Refrigerator 190L`, 14999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Efridge/5e9f824d2b3961040866894bf40eb8cc.jpg">
+    <h3>Double Door Refrigerator 240L</h3>
+            <p class="price">₹21999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5922, `Double Door Refrigerator 240L`, 21999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Efridge/3acf354dc35d098674ce395495e87bb5.jpg">
+    <h3>Frost Free Refrigerator 260L</h3>
+            <p class="price">₹24999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(362, `Frost Free Refrigerator 260L`, 24999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Efridge/95fb86aad8f13864a0d5020df814b3c3.jpg">
+    <h3>Convertible Refrigerator 300L</h3>
+            <p class="price">₹32999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(7929, `Convertible Refrigerator 300L`, 32999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">15% OFF</span>
+    <img src="electronicssec/Efridge/233daffccc75fd61f849e8646b0cafce.jpg">
+    <h3>Smart Inverter Refrigerator 350L</h3>
+            <p class="price">₹38999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8174, `Smart Inverter Refrigerator 350L`, 38999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Efridge/5078206b9bb3aaf311db0991d0a8cfb1.jpg">
+    <h3>Side by Side Refrigerator 500L</h3>
+            <p class="price">₹62999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4125, `Side by Side Refrigerator 500L`, 62999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">LIMITED</span>
+    <img src="electronicssec/Efridge/3660305247fbee93032363a7d3c50e22.jpg">
+    <h3>Premium Glass Door Refrigerator 280L</h3>
+            <p class="price">₹27999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(7065, `Premium Glass Door Refrigerator 280L`, 27999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Efridge/a346926419a89eec8db85de84b910858.jpg">
+    <h3>Top Freezer Refrigerator 220L</h3>
+            <p class="price">₹18999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2526, `Top Freezer Refrigerator 220L`, 18999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Efridge/d6b7b23f79c62d60eaab6f5e1062a973.jpg">
+    <h3>Bottom Freezer Refrigerator 310L</h3>
+            <p class="price">₹34999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(7658, `Bottom Freezer Refrigerator 310L`, 34999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">25% OFF</span>
+    <img src="electronicssec/Efridge/f5898a8d93e16a1b97884005e67b2a9a.jpg">
+    <h3>Mini Compact Refrigerator 90L</h3>
+            <p class="price">₹9999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(298, `Mini Compact Refrigerator 90L`, 9999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+      <div class="product-card">
+    <span class="badge">20% OFF</span>
+    <img src="electronicssec/Eheadphones/3f429dfe85a1d7a1617257c78a950d7d.jpg">
+    <h3>Wireless Bluetooth Headphones</h3>
+            <p class="price">₹2999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5797, `Wireless Bluetooth Headphones`, 2999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/4ea5623eda41fdffdc1d45775b2ec191.jpg">
+    <h3>Over Ear Studio Headphones</h3>
+            <p class="price">₹3499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5456, `Over Ear Studio Headphones`, 3499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Eheadphones/4fce981befaa9bf357df6d5b7fb4cd6e.jpg">
+    <h3>Noise Cancelling Headphones</h3>
+            <p class="price">₹4999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(603, `Noise Cancelling Headphones`, 4999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/07a1351d08543161617298dd144e53f8.jpg">
+    <h3>Gaming RGB Headphones</h3>
+            <p class="price">₹2799</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1394, `Gaming RGB Headphones`, 2799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">15% OFF</span>
+    <img src="electronicssec/Eheadphones/8cdbe123010c380e20f264a8fdd57938.jpg">
+    <h3>Premium Bass Boost Headphones</h3>
+            <p class="price">₹3999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(673, `Premium Bass Boost Headphones`, 3999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/20c3839c00190714a5d76b5f4e44a0c6.jpg">
+    <h3>Foldable Travel Headphones</h3>
+            <p class="price">₹2199</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6475, `Foldable Travel Headphones`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/564c793651a255a46853409bb35fa839.jpg">
+    <h3>Lightweight Comfort Headphones</h3>
+            <p class="price">₹1899</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9845, `Lightweight Comfort Headphones`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">SALE</span>
+    <img src="electronicssec/Eheadphones/656ef148baf50a9692d6761aa4d8f146.jpg">
+    <h3>Hi-Fi Stereo Headphones</h3>
+            <p class="price">₹3299</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1097, `Hi-Fi Stereo Headphones`, 3299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/a9f9051d7ed90ea0f0f4db339ac37293.jpg">
+    <h3>USB Wired Headphones</h3>
+            <p class="price">₹1499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2106, `USB Wired Headphones`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">10% OFF</span>
+    <img src="electronicssec/Eheadphones/ae6054928d06c56066be7a3eb2263dfd.jpg">
+    <h3>Smart Touch Control Headphones</h3>
+            <p class="price">₹3699</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8650, `Smart Touch Control Headphones`, 3699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/b6426246de25b98aec23d9002b100acb.jpg">
+    <h3>Deep Sound Pro Headphones</h3>
+            <p class="price">₹2899</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8978, `Deep Sound Pro Headphones`, 2899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/d58f28e2a01be236598bab9ff347320d.jpg">
+    <h3>Long Battery Wireless Headphones</h3>
+            <p class="price">₹4199</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8040, `Long Battery Wireless Headphones`, 4199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">LIMITED</span>
+    <img src="electronicssec/Eheadphones/e905c536c865d8b9c93d184aef1e45ec.jpg">
+    <h3>Premium Metal Finish Headphones</h3>
+            <p class="price">₹4599</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2011, `Premium Metal Finish Headphones`, 4599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Eheadphones/eb89f4c574ff2a1327670c153769a30c.jpg">
+    <h3>Classic Wired Headphones</h3>
+            <p class="price">₹1299</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6410, `Classic Wired Headphones`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">25% OFF</span>
+    <img src="electronicssec/Eheadphones/fd0ebf8a06839442258b94e9c5eaa5c4.jpg">
+    <h3>Ultra Sound Experience Headphones</h3>
+            <p class="price">₹5299</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4396, `Ultra Sound Experience Headphones`, 5299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elamp/6aa786c29963cfd0eb665c24eed8a250.jpg">
+    <h3>Adjustable Study Lamp</h3>
+            <p class="price">₹999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8077, `Adjustable Study Lamp`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Elamp/570efd470f5e81db0d3ea9f839083105.jpg">
+    <h3>Touch Control Night Lamp</h3>
+            <p class="price">₹1599</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5031, `Touch Control Night Lamp`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elamp/677d0eb828a37f8ff3d37b44d779f7d7.jpg">
+    <h3>Wooden Designer Lamp</h3>
+            <p class="price">₹1899</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(429, `Wooden Designer Lamp`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">20% OFF</span>
+    <img src="electronicssec/Elamp/afa31087839fbf76998f864beb624511.jpg">
+    <h3>Rechargeable LED Lamp</h3>
+            <p class="price">₹1399</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1841, `Rechargeable LED Lamp`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elamp/df2eef09b510391fb084d02a8a39594b.jpg">
+    <h3>Minimal Desk Lamp</h3>
+            <p class="price">₹1199</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2196, `Minimal Desk Lamp`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elamp/e9fd1e7d5c6372d957b9e895c9e7e235.jpg">
+    <h3>Decorative Bedside Lamp</h3>
+            <p class="price">₹1699</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8725, `Decorative Bedside Lamp`, 1699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">SALE</span>
+    <img src="electronicssec/Elamp/e3790197e391fb4e20e431ec9dc6c815.jpg">
+    <h3>Smart WiFi LED Lamp</h3>
+            <p class="price">₹2499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(699, `Smart WiFi LED Lamp`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elamp/ebdb66591a8e112b787c90e46820c53c.jpg">
+    <h3>Classic Fabric Shade Lamp</h3>
+            <p class="price">₹1799</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1124, `Classic Fabric Shade Lamp`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">10% OFF</span>
+    <img src="electronicssec/Elamp/efdcf229f1c4accd343e49bc021351d9.jpg">
+    <h3>Premium Crystal Table Lamp</h3>
+            <p class="price">₹2999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6886, `Premium Crystal Table Lamp`, 2999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+<div class="product-card">
+    <span class="badge">15% OFF</span>
+    <img src="electronicssec/Elaptops/2f0ebb49b752a3cfa8fa6138db494e28.jpg">
+    <h3>Ultra Slim Laptop i5</h3>
+            <p class="price">₹54999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(957, `Ultra Slim Laptop i5`, 54999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/3d85398f207a32e6aea660eca9673b9a.jpg">
+    <h3>Gaming Laptop RTX Series</h3>
+            <p class="price">₹89999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5777, `Gaming Laptop RTX Series`, 89999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Elaptops/3ee9d7ff43da985943d2c3ba8031ebb2.jpg">
+    <h3>Lightweight Student Laptop</h3>
+            <p class="price">₹42999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(785, `Lightweight Student Laptop`, 42999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/6b8cf1b484efade10e1f34dd867505c0.jpg">
+    <h3>Business Pro Laptop i7</h3>
+            <p class="price">₹72999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(3781, `Business Pro Laptop i7`, 72999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">20% OFF</span>
+    <img src="electronicssec/Elaptops/29f399aec2699d49113314f1e96d5063.jpg">
+    <h3>Touchscreen Convertible Laptop</h3>
+            <p class="price">₹65999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(7712, `Touchscreen Convertible Laptop`, 65999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/30ad0478e14c689ac56871eea4d2ee68.jpg">
+    <h3>High Performance Laptop 16GB RAM</h3>
+            <p class="price">₹79999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1066, `High Performance Laptop 16GB RAM`, 79999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/715f5e5c586a51b73b886fcf9286a98a.jpg">
+    <h3>Everyday Use Laptop i3</h3>
+            <p class="price">₹37999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6558, `Everyday Use Laptop i3`, 37999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">SALE</span>
+    <img src="electronicssec/Elaptops/824dae5a6f833dafc42e996e8fd34596.jpg">
+    <h3>Premium Metal Body Laptop</h3>
+            <p class="price">₹84999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(3877, `Premium Metal Body Laptop`, 84999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/6459a5862ae610b03ee680722894fdd8.jpg">
+    <h3>Compact Travel Laptop</h3>
+            <p class="price">₹46999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6675, `Compact Travel Laptop`, 46999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">10% OFF</span>
+    <img src="electronicssec/Elaptops/63390d1e4e847ee33a1fd2954ef8cc0c.jpg">
+    <h3>Creator Series Laptop</h3>
+            <p class="price">₹95999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5144, `Creator Series Laptop`, 95999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/4866833b591c26fcd4901056a2ff330f.jpg">
+    <h3>Budget Friendly Laptop</h3>
+            <p class="price">₹31999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5898, `Budget Friendly Laptop`, 31999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/a3ac63522fe701c652a9d61fa81a09ac.jpg">
+    <h3>Power Plus Gaming Laptop</h3>
+            <p class="price">₹109999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4186, `Power Plus Gaming Laptop`, 109999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">LIMITED</span>
+    <img src="electronicssec/Elaptops/a226e5a9ae61044588f3fa48f0802e9f.jpg">
+    <h3>Premium UltraBook</h3>
+            <p class="price">₹99999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4547, `Premium UltraBook`, 99999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/ecfef648fcad091b2ca0bb83f3b9e0bb.jpg">
+    <h3>Performance Plus Laptop</h3>
+            <p class="price">₹68999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8134, `Performance Plus Laptop`, 68999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">25% OFF</span>
+    <img src="electronicssec/Elaptops/f17312f568f62d27b60d62f1b6619e0a.jpg">
+    <h3>High-End Professional Laptop</h3>
+            <p class="price">₹119999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4352, `High-End Professional Laptop`, 119999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Elaptops/fef7b3cbaeb59afc974ab04dd20741e6.jpg">
+    <h3>Basic Office Laptop</h3>
+            <p class="price">₹35999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1657, `Basic Office Laptop`, 35999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+<div class="product-card">
+    <span class="badge">15% OFF</span>
+    <img src="electronicssec/Emobiles/2aa99f3243ea8a168661f871dcdaca3e.jpg">
+    <h3>Smartphone Pro Max 128GB</h3>
+            <p class="price">₹24999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9255, `Smartphone Pro Max 128GB`, 24999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emobiles/9facb5f671ec5f9421879b7b26f7072c.jpg">
+    <h3>Ultra Camera Smartphone 256GB</h3>
+            <p class="price">₹32999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5741, `Ultra Camera Smartphone 256GB`, 32999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Emobiles/26be56634ad9773c9d8f6315cac2cba7.jpg">
+    <h3>5G Speed Smartphone</h3>
+            <p class="price">₹27999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2700, `5G Speed Smartphone`, 27999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emobiles/611e03939865e8306485d103673613cd.jpg">
+    <h3>Budget Friendly Smartphone</h3>
+            <p class="price">₹11999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(5164, `Budget Friendly Smartphone`, 11999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">20% OFF</span>
+    <img src="electronicssec/Emobiles/0926d2846a283d22da8066fc737567d3.jpg">
+    <h3>Gaming Performance Mobile</h3>
+            <p class="price">₹34999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(4005, `Gaming Performance Mobile`, 34999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emobiles/6876a7e2005b183525af54d0eb3a451e.jpg">
+    <h3>Long Battery Life Mobile</h3>
+            <p class="price">₹18999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2407, `Long Battery Life Mobile`, 18999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emobiles/8135ba9f3c3d6c337f6ed2bbd819dded.jpg">
+    <h3>Compact Mini Smartphone</h3>
+            <p class="price">₹15999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6208, `Compact Mini Smartphone`, 15999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">SALE</span>
+    <img src="electronicssec/Emobiles/567115698cf82ae091035fd0d4d4abcb.jpg">
+    <h3>Premium Glass Finish Mobile</h3>
+            <p class="price">₹39999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(7937, `Premium Glass Finish Mobile`, 39999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emobiles/717113980f897b1be6a89521e0735d83.jpg">
+    <h3>Dual SIM Smart Mobile</h3>
+            <p class="price">₹13999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2043, `Dual SIM Smart Mobile`, 13999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">10% OFF</span>
+    <img src="electronicssec/Emobiles/837778744b49db5f5a23d95c9af13603.jpg">
+    <h3>Flagship Performance Smartphone</h3>
+            <p class="price">₹45999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2831, `Flagship Performance Smartphone`, 45999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emobiles/b8249bf0063174297648d3c9d01ac234.jpg">
+    <h3>Entry Level Android Smartphone</h3>
+            <p class="price">₹9999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9277, `Entry Level Android Smartphone`, 9999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/0c6e9b6ad38a14a984e29f3b27947404.jpg">
+    <h3>Gaming RGB Mouse</h3>
+            <p class="price">₹1499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2386, `Gaming RGB Mouse`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">NEW</span>
+    <img src="electronicssec/Emouse/0e228e3d63a2ae904a04dd3056483394.jpg">
+    <h3>Rechargeable Bluetooth Mouse</h3>
+            <p class="price">₹1299</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(2147, `Rechargeable Bluetooth Mouse`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/4e72334416fcc053e11b915c775f12a8.jpg">
+    <h3>Ergonomic Office Mouse</h3>
+            <p class="price">₹999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6272, `Ergonomic Office Mouse`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">15% OFF</span>
+    <img src="electronicssec/Emouse/469a7e64a1aff9c2bf11404efa032e41.jpg">
+    <h3>Silent Click Mouse</h3>
+            <p class="price">₹899</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(7934, `Silent Click Mouse`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/797a527957aa5fcc73085d1591f15487.jpg">
+    <h3>Wired USB Mouse</h3>
+            <p class="price">₹499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(1344, `Wired USB Mouse`, 499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/47534386da2ec94e548fb95f7ef4630b.jpg">
+    <h3>High DPI Gaming Mouse</h3>
+            <p class="price">₹1999</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(6102, `High DPI Gaming Mouse`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">SALE</span>
+    <img src="electronicssec/Emouse/a771d459022fc5c2827a589c69fe9104.jpg">
+    <h3>Portable Mini Mouse</h3>
+            <p class="price">₹699</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(439, `Portable Mini Mouse`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/a9734f185dac75afa6ae81042132978d.jpg">
+    <h3>Dual Mode Wireless Mouse</h3>
+            <p class="price">₹1199</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8375, `Dual Mode Wireless Mouse`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">10% OFF</span>
+    <img src="electronicssec/Emouse/b24ed68395e776a2097c746416fc6470.jpg">
+    <h3>Macro Programmable Mouse</h3>
+            <p class="price">₹2499</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(3487, `Macro Programmable Mouse`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/b57e7e898a2f9c5d34ae780f8db093ac.jpg">
+    <h3>USB-C Compatible Mouse</h3>
+            <p class="price">₹1099</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9144, `USB-C Compatible Mouse`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/d925a389e6ce6c365a0883b80498e9c6.jpg">
+    <h3>Professional Editing Mouse</h3>
+            <p class="price">₹2799</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(8376, `Professional Editing Mouse`, 2799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <span class="badge">BESTSELLER</span>
+    <img src="electronicssec/Emouse/ddc663dff29b1f07d0a48ce27b1458e8.jpg">
+    <h3>Lightweight Gaming Mouse</h3>
+            <p class="price">₹1599</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(529, `Lightweight Gaming Mouse`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="product-card">
+    <img src="electronicssec/Emouse/e9ff850c8fd2cf4a2fc45dc14fb8583a.jpg">
+    <h3>Compact Travel Mouse</h3>
+            <p class="price">₹749</p>
+            <button class="add-cart-btn" onclick="addToCartStatic(9265, `Compact Travel Mouse`, 749)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+           
+
+        </div>
+    </section>
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>🧙 Wizard</h3>
+            <p>India's leading AI-powered fashion and electronics destination. Discover the latest trends with smart recommendations.</p>
+            <p><i class="fas fa-phone"></i> +91 1800 123 4567</p>
+            <p><i class="fas fa-envelope"></i> support@wizard.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka, India</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Shop Categories</h3>
+            <p><a href="men.html">Men's Fashion</a></p>
+            <p><a href="women.html">Women's Fashion</a></p>
+            <p><a href="electronics.html">Electronics</a></p>
+            <p><a href="shop.html">Shoes & Accessories</a></p>
+            <p><a href="shop.html">New Arrivals</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <p><a href="contact.html">Help Center</a></p>
+            <p><a href="track.html">Track Order</a></p>
+            <p><a href="contact.html">Shipping & Returns</a></p>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms & Conditions</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Stay Updated</h3>
+            <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+            <div style="display: flex; margin-top: 15px;">
+                <input type="email" placeholder="Your email address" style="padding: 10px; border: none; outline: none; border-radius: 4px 0 0 4px; width: 100%;">
+                <button style="padding: 10px 15px; background: var(--primary); color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Wizard E-Commerce. All Rights Reserved.</p>
+        <div class="payment-methods">
+            <span>💳 UPI</span>
+            <span>💰 COD</span>
+            <span>🏦 NetBanking</span>
+            <span>💳 Cards</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ===================== AI CHATBOT ===================== -->
+<div class="ai-bubble" onclick="toggleChat()" id="ai-bubble" title="Chat with AI Assistant">
+    <div class="ai-icon-glow"></div>
+    <div class="ai-icon">🤖</div>
+    <span>Ask Wizzy</span>
+    <div class="chat-dot"></div>
+</div>
+
+<div class="ai-chatbox" id="chatbox">
+    <div class="ai-header">
+        <div class="ai-header-info">
+            <div class="ai-avatar">🤖</div>
+            <div>
+                <strong>Wizzy AI</strong>
+                <small>Always here to help</small>
+            </div>
+        </div>
+        <div class="ai-header-actions">
+            <button onclick="clearChat()" title="Clear chat"><i class="fas fa-trash"></i></button>
+            <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <div class="ai-body" id="chat-messages">
+        <div class="bot-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-content">
+                👋 Hi! I'm <strong>Wizzy</strong>, your AI shopping assistant!<br><br>
+                I can help you with:<br>
+                • 📦 Track your order<br>
+                • 🛍️ Product recommendations<br>
+                • 🔄 Returns & refunds<br>
+                • 💳 Payment info<br><br>
+                What can I help you with? 😊
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-suggestions">
+        <button onclick="sendQuickMsg('Where is my order?')">📦 Track Order</button>
+        <button onclick="sendQuickMsg('Suggest shoes under ₹2000')">👟 Shoe Suggestions</button>
+        <button onclick="sendQuickMsg('What is the return policy?')">🔄 Returns</button>
+    </div>
+
+    <div class="ai-footer">
+        <input type="text" id="chat-input" placeholder="Type your message..." 
+               onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()" id="send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="wizard-main.js"></script>
+</body>
+
+</html>

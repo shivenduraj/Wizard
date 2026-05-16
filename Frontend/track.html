@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order – Wizard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Leaflet.js FREE Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{background:#f8f9fa;color:#2d2d2d}
+    :root{--primary:#ff5a00;--dark:#0d0d0d;--border:#e8e8e8;--success:#00b894}
+    nav{background:white;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;
+      box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:200}
+    .nav-logo{font-size:22px;font-weight:900;color:var(--primary);text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:40px 20px}
+    h1{font-size:28px;font-weight:800;margin-bottom:28px;color:var(--dark)}
+    /* Search Box */
+    .track-search{background:white;border-radius:16px;padding:28px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);margin-bottom:28px;display:flex;gap:12px}
+    .track-search input{flex:1;padding:12px 16px;border:2px solid var(--border);border-radius:10px;
+      font-size:15px;outline:none;transition:0.2s}
+    .track-search input:focus{border-color:var(--primary)}
+    .track-btn{padding:12px 28px;background:var(--primary);color:white;border:none;
+      border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:0.2s;
+      white-space:nowrap;display:flex;align-items:center;gap:8px}
+    .track-btn:hover{background:#e64a00;transform:translateY(-1px)}
+    /* Grid Layout */
+    .track-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+    .card{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:28px;margin-bottom:20px}
+    .card h2{font-size:18px;font-weight:800;margin-bottom:20px;color:var(--dark);display:flex;align-items:center;gap:8px}
+    /* Status Banner */
+    .status-banner{background:linear-gradient(135deg,#ff5a00,#ff7a30);color:white;
+      border-radius:16px;padding:24px 28px;margin-bottom:20px;display:flex;align-items:center;gap:20px}
+    .status-icon{font-size:48px}
+    .status-info h3{font-size:22px;font-weight:900}
+    .status-info p{opacity:0.85;margin-top:4px;font-size:14px}
+    /* Timeline */
+    .timeline{display:flex;flex-direction:column;gap:0}
+    .timeline-item{display:flex;gap:16px;position:relative}
+    .timeline-item:not(:last-child)::after{content:'';position:absolute;left:23px;top:52px;
+      width:2px;height:calc(100% - 12px);background:var(--border);z-index:0}
+    .timeline-item.done::after{background:var(--success)}
+    .timeline-dot{width:46px;height:46px;border-radius:50%;flex-shrink:0;z-index:1;
+      display:flex;align-items:center;justify-content:center;font-size:18px;
+      border:3px solid var(--border);background:white;transition:0.3s}
+    .timeline-item.done .timeline-dot{border-color:var(--success);background:var(--success);color:white}
+    .timeline-item.current .timeline-dot{border-color:var(--primary);background:var(--primary);color:white;
+      animation:pulse-dot 1.5s infinite}
+    @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(255,90,0,0.4)}50%{box-shadow:0 0 0 8px rgba(255,90,0,0)}}
+    .timeline-content{padding:0 0 28px 0;flex:1}
+    .timeline-label{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:2px}
+    .timeline-item.done .timeline-label,.timeline-item.current .timeline-label{color:var(--primary)}
+    .timeline-desc{font-size:13px;color:#888}
+    .timeline-time{font-size:12px;color:#aaa;margin-top:2px}
+    /* Route Hubs */
+    .route-path{background:#f8f9fa;border-radius:12px;padding:16px;margin-top:16px}
+    .route-path h4{font-size:13px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+    .hubs{display:flex;align-items:center;gap:8px;overflow-x:auto}
+    .hub{text-align:center;min-width:100px}
+    .hub-dot{width:12px;height:12px;border-radius:50%;background:var(--border);
+      margin:0 auto 6px;border:2px solid white;box-shadow:0 0 0 2px var(--border)}
+    .hub-dot.active{background:var(--primary);box-shadow:0 0 0 2px rgba(255,90,0,0.3)}
+    .hub-dot.done{background:var(--success);box-shadow:0 0 0 2px rgba(0,184,148,0.3)}
+    .hub-name{font-size:11px;font-weight:600;color:#666}
+    .hub-connector{flex:1;height:2px;background:var(--border);min-width:20px}
+    .hub-connector.done{background:var(--success)}
+    /* Map */
+    #track-map{height:300px;border-radius:12px;overflow:hidden;margin-top:4px}
+    /* Order Info */
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .info-item label{font-size:12px;color:#888;display:block;margin-bottom:2px}
+    .info-item strong{font-size:14px;font-weight:700;color:var(--dark)}
+    .status-pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
+    .s-ordered{background:#e8f4fd;color:#0984e3}
+    .s-packed{background:#fff3cd;color:#e17055}
+    .s-shipped{background:#e8f4fd;color:#6c63ff}
+    .s-out_for_delivery{background:#fff3cd;color:#ff5a00}
+    .s-delivered{background:#d4edda;color:#00b894}
+    @media(max-width:768px){
+      .track-grid{grid-template-columns:1fr}
+      .track-search{flex-direction:column}
+      nav{padding:12px 20px}
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">🧙 Wizard</a>
+  <a href="orders.html" style="color:#666;font-size:14px;font-weight:600;text-decoration:none">
+    <i class="fas fa-list"></i> My Orders
+  </a>
+</nav>
+<div class="container">
+  <h1>🗺️ Track Your Order</h1>
+  <div class="track-search">
+    <input type="text" id="order-input" placeholder="Enter your Order ID (e.g. WIZ2024XXXXXX)" value="">
+    <button class="track-btn" onclick="trackOrder()">
+      <i class="fas fa-search"></i> Track Order
+    </button>
+  </div>
+  <div id="track-content" style="display:none">
+    <!-- Status Banner -->
+    <div class="status-banner" id="status-banner">
+      <div class="status-icon" id="status-icon">📦</div>
+      <div class="status-info">
+        <h3 id="status-label">Processing</h3>
+        <p id="status-desc">Your order is being processed</p>
+      </div>
+    </div>
+    <div class="track-grid">
+      <div>
+        <!-- Timeline -->
+        <div class="card">
+          <h2><i class="fas fa-clock" style="color:var(--primary)"></i> Delivery Progress</h2>
+          <div class="timeline" id="timeline"></div>
+          <!-- Route Hubs -->
+          <div class="route-path">
+            <h4>🚚 Shipment Route</h4>
+            <div class="hubs" id="hub-route"></div>
+          </div>
+        </div>
+        <!-- Map -->
+        <div class="card">
+          <h2><i class="fas fa-map-marked-alt" style="color:var(--primary)"></i> Live Tracking Map
+            <small style="font-size:11px;font-weight:400;color:#aaa;margin-left:8px">Powered by OpenStreetMap (FREE)</small>
+          </h2>
+          <div id="track-map"></div>
+        </div>
+      </div>
+      <!-- Order Info -->
+      <div>
+        <div class="card">
+          <h2><i class="fas fa-receipt" style="color:var(--primary)"></i> Order Details</h2>
+          <div class="info-grid">
+            <div class="info-item"><label>Order ID</label><strong id="info-order-id">-</strong></div>
+            <div class="info-item"><label>Status</label><strong id="info-status">-</strong></div>
+            <div class="info-item"><label>Payment</label><strong id="info-payment">-</strong></div>
+            <div class="info-item"><label>Total Amount</label><strong id="info-total">-</strong></div>
+            <div class="info-item"><label>Est. Delivery</label><strong id="info-delivery">-</strong></div>
+            <div class="info-item"><label>Order Date</label><strong id="info-date">-</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2><i class="fas fa-box" style="color:var(--primary)"></i> Items Ordered</h2>
+          <div id="order-items-list"></div>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,#f8f9fa,#fff9f7)">
+          <h2>🎯 Delivery Location</h2>
+          <div id="delivery-address" style="font-size:14px;line-height:2;color:#555"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Empty State -->
+  <div id="empty-state" style="text-align:center;padding:80px;background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08)">
+    <div style="font-size:72px;margin-bottom:20px">📦</div>
+    <h2 style="font-size:24px;font-weight:800;margin-bottom:8px">Track Your Order</h2>
+    <p style="color:#888;margin-bottom:24px">Enter your Order ID above to see live tracking status</p>
+    <p style="font-size:13px;color:#aaa">You can find your Order ID in the confirmation email or <a href="orders.html" style="color:var(--primary);font-weight:600">My Orders</a> page</p>
+  </div>
+</div>
+<script>
+const API = 'http://localhost:5000/api';
+let map = null;
+const STATUS_CONFIG = {
+  ordered: {icon:'✅', label:'Order Placed', desc:'Your order has been confirmed', color:'#0984e3'},
+  packed: {icon:'📦', label:'Packed & Ready', desc:'Order packed at warehouse', color:'#e17055'},
+  shipped: {icon:'🚚', label:'Shipped', desc:'On the way to delivery hub', color:'#6c63ff'},
+  out_for_delivery: {icon:'🏍️', label:'Out for Delivery', desc:'Our agent is on the way!', color:'#ff5a00'},
+  delivered: {icon:'🎉', label:'Delivered!', desc:'Order delivered successfully', color:'#00b894'},
+  cancelled: {icon:'❌', label:'Cancelled', desc:'Order has been cancelled', color:'#d63031'}
+};
+async function trackOrder() {
+  const orderId = document.getElementById('order-input').value.trim();
+  if (!orderId) { alert('Please enter an Order ID'); return; }
+  try {
+    const res = await fetch(`${API}/orders/track/${orderId}`, { credentials: 'include' });
+    const data = await res.json();
+    if (data.success) {
+      renderTrackingData(data);
+    } else {
+      showDemoTracking(orderId);
+    }
+  } catch(e) {
+    showDemoTracking(orderId);
+  }
+}
+function showDemoTracking(orderId) {
+  const demoData = {
+    order: {
+      order_id: orderId || 'WIZ2024DEMO01',
+      order_status: 'shipped',
+      payment_method: 'cod',
+      total_amount: 2499,
+      estimated_delivery: new Date(Date.now() + 3 * 86400000).toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'}),
+      created_at: new Date().toLocaleDateString('en-IN'),
+      seller_location: 'Gorakhpur, UP',
+      dispatch_hub: 'Gorakhpur Dispatch Hub',
+      current_hub: 'Lucknow Transit Hub',
+      destination_hub: 'Delhi Delivery Hub',
+      city: 'New Delhi', state: 'Delhi',
+      street: '123, Sample Street', name: 'Customer', phone: '9876543210', pincode: '110001'
+    },
+    timeline: [
+      {status:'ordered', label:'✅ Order Placed', desc:'Order confirmed & payment received', time: new Date().toLocaleString(), done: true},
+      {status:'packed', label:'📦 Order Packed', desc:'Packed at Gorakhpur Warehouse', time: '', done: true},
+      {status:'shipped', label:'🚚 Shipped', desc:'Left Gorakhpur Dispatch Hub', time: '', done: true, location:'Gorakhpur Hub'},
+      {status:'transit', label:'🔄 In Transit', desc:'At Lucknow Transit Hub', time: '', done: true, location:'Lucknow Hub'},
+      {status:'out_for_delivery', label:'🏍️ Out for Delivery', desc:'Heading to your address', time: '', done: false},
+      {status:'delivered', label:'✅ Delivered', desc:'Package delivered!', time: '', done: false}
+    ],
+    items: [{name:'Smart Watch Pro', price: 2499, quantity: 1, image_url: 'images/smart watch.jpeg'}],
+    tracking: {seller:'Gorakhpur, UP', dispatch_hub:'Gorakhpur Hub', current_hub:'Lucknow Hub', destination:'Delhi Hub', customer_city:'New Delhi'}
+  };
+  renderTrackingData(demoData);
+}
+function renderTrackingData(data) {
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('track-content').style.display = 'block';
+  const order = data.order;
+  const status = order.order_status || 'shipped';
+  const cfg = STATUS_CONFIG[status] || STATUS_CONFIG.ordered;
+  // Status Banner
+  document.getElementById('status-icon').textContent = cfg.icon;
+  document.getElementById('status-label').textContent = cfg.label;
+  document.getElementById('status-desc').textContent = cfg.desc;
+  document.getElementById('status-banner').style.background = `linear-gradient(135deg, ${cfg.color}, ${cfg.color}dd)`;
+  // Order Info
+  document.getElementById('info-order-id').textContent = order.order_id;
+  document.getElementById('info-payment').textContent = (order.payment_method || 'cod').toUpperCase();
+  document.getElementById('info-total').textContent = `₹${Number(order.total_amount || 0).toLocaleString('en-IN')}`;
+  document.getElementById('info-delivery').textContent = order.estimated_delivery || 'In 3-5 days';
+  document.getElementById('info-date').textContent = (order.created_at || '').split(' ')[0];
+  const pill = `<span class="status-pill s-${status}">${cfg.label}</span>`;
+  document.getElementById('info-status').innerHTML = pill;
+  // Timeline
+  const timeline = document.getElementById('timeline');
+  if (data.timeline) {
+    timeline.innerHTML = data.timeline.map((item, i) => {
+      const isCurrentIdx = data.timeline.findIndex(t => !t.done);
+      const isCurrent = i === isCurrentIdx;
+      return `
+        <div class="timeline-item ${item.done ? 'done' : ''} ${isCurrent ? 'current' : ''}">
+          <div class="timeline-dot">${item.done ? '✓' : isCurrent ? '•' : ''}</div>
+          <div class="timeline-content">
+            <div class="timeline-label">${item.label}</div>
+            <div class="timeline-desc">${item.desc}</div>
+            ${item.time ? `<div class="timeline-time">${item.time}</div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+  // Hub Route
+  const tracking = data.tracking || {};
+  const hubs = [
+    {name: tracking.seller || 'Seller', done: true, active: false},
+    {name: tracking.dispatch_hub || 'Dispatch Hub', done: true, active: false},
+    {name: tracking.current_hub || 'Current Hub', done: false, active: true},
+    {name: tracking.destination || 'Destination Hub', done: false, active: false},
+    {name: tracking.customer_city || 'Your Address', done: false, active: false}
+  ];
+  document.getElementById('hub-route').innerHTML = hubs.map((h, i) => `
+    ${i > 0 ? `<div class="hub-connector ${h.done ? 'done' : ''}"></div>` : ''}
+    <div class="hub">
+      <div class="hub-dot ${h.done ? 'done' : ''} ${h.active ? 'active' : ''}"></div>
+      <div class="hub-name">${h.name}</div>
+    </div>`).join('');
+  // Items
+  if (data.items) {
+    document.getElementById('order-items-list').innerHTML = data.items.map(i => `
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+        <img src="${i.image_url || 'images/men.jpeg'}" onerror="this.src='images/men.jpeg'" 
+             style="width:52px;height:52px;object-fit:cover;border-radius:8px">
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px">${i.name}</div>
+          <div style="font-size:12px;color:#888">Qty: ${i.quantity}</div>
+        </div>
+        <div style="font-weight:800;color:var(--primary)">₹${(Number(i.price) * i.quantity).toLocaleString('en-IN')}</div>
+      </div>`).join('');
+  }
+  // Delivery Address
+  document.getElementById('delivery-address').innerHTML = `
+    <strong>${order.name || 'Customer'}</strong><br>
+    ${order.street || ''}<br>
+    ${order.city || ''}, ${order.state || ''} - ${order.pincode || ''}<br>
+    📞 ${order.phone || ''}`;
+  // Initialize Map (Leaflet + OpenStreetMap)
+  initMap(order.city || 'Gorakhpur', tracking);
+}
+function initMap(city, tracking) {
+  // Indian city coordinates lookup
+  const coords = {
+    'gorakhpur': [26.7606, 83.3732], 'delhi': [28.6139, 77.2090],
+    'new delhi': [28.6139, 77.2090], 'lucknow': [26.8467, 80.9462],
+    'mumbai': [19.0760, 72.8777], 'kolkata': [22.5726, 88.3639],
+    'bangalore': [12.9716, 77.5946], 'hyderabad': [17.3850, 78.4867],
+    'chennai': [13.0827, 80.2707], 'jaipur': [26.9124, 75.7873],
+    'pune': [18.5204, 73.8567], 'ahmedabad': [23.0225, 72.5714],
+  };
+  const cityKey = (city || 'gorakhpur').toLowerCase();
+  const [lat, lng] = coords[cityKey] || [26.7606, 83.3732];
+  const sellerCoords = [26.7606, 83.3732]; // Gorakhpur
+  if (map) { map.remove(); }
+  map = L.map('track-map').setView([lat, lng], 6);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+  // Seller marker
+  const sellerIcon = L.divIcon({html:'📦', className:'', iconSize:[30,30]});
+  L.marker(sellerCoords, {icon: sellerIcon})
+    .addTo(map).bindPopup(`<strong>Seller Location</strong><br>Gorakhpur, UP`);
+  // Customer marker
+  const custIcon = L.divIcon({html:'🏠', className:'', iconSize:[30,30]});
+  L.marker([lat, lng], {icon: custIcon})
+    .addTo(map).bindPopup(`<strong>Delivery Address</strong><br>${city}`);
+  // Route line
+  L.polyline([sellerCoords, [lat, lng]], {color:'#ff5a00', weight:3, dashArray:'8,6', opacity:0.7}).addTo(map);
+  // Current position (midpoint simulation)
+  const midLat = (sellerCoords[0] + lat) / 2;
+  const midLng = (sellerCoords[1] + lng) / 2;
+  const truckIcon = L.divIcon({html:'🚚', className:'', iconSize:[30,30]});
+  L.marker([midLat, midLng], {icon: truckIcon})
+    .addTo(map).bindPopup('<strong>Package in Transit</strong><br>Moving to your location!').openPopup();
+  map.fitBounds([[sellerCoords[0], sellerCoords[1]], [lat, lng]], {padding:[30,30]});
+}
+// Auto-track from URL params
+const urlParams = new URLSearchParams(window.location.search);
+const orderParam = urlParams.get('order');
+if (orderParam) {
+  document.getElementById('order-input').value = orderParam;
+  trackOrder();
+}
+</script>
+</body>
+</html>

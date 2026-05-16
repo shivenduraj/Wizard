@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+venv/
+env/
+.venv/
+.env
+ENV/
+env.bak/
+
+# Flask/Backend Specific
+Backend/flask_session/
+
+# Databases
+*.sqlite3
+*.db
+*.sqlite
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Node (just in case you add it later)
+node_modules/
+npm-debug.log
+
+
+# Large files
+*.zip
+*.rar
+*.7z

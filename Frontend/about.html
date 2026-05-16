@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Wizard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{background:#f8f9fa}
+    :root{--primary:#ff5a00;--dark:#0d0d0d;--border:#e8e8e8;--secondary:#8706f7}
+    nav{background:white;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
+    .nav-logo{font-size:22px;font-weight:900;color:var(--primary);text-decoration:none}
+    .nav-links a{margin-left:20px;text-decoration:none;color:#555;font-size:14px;font-weight:600}
+    .nav-links a:hover{color:var(--primary)}
+    /* Hero */
+    .hero{background:linear-gradient(135deg,#0d0d0d,#1a1a2e,#16213e);color:white;padding:100px 60px;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'🧙';font-size:200px;position:absolute;top:-40px;right:-40px;opacity:0.05}
+    .hero h1{font-size:52px;font-weight:900;margin-bottom:16px}
+    .hero h1 span{color:var(--primary)}
+    .hero p{font-size:18px;opacity:0.8;max-width:600px;margin:0 auto;line-height:1.7}
+    .badge{display:inline-block;background:rgba(255,90,0,0.2);color:var(--primary);padding:6px 18px;border-radius:20px;font-size:14px;font-weight:600;margin-bottom:20px;border:1px solid rgba(255,90,0,0.3)}
+    .container{max-width:1100px;margin:0 auto;padding:80px 20px}
+    /* Mission */
+    .mission-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:80px}
+    .mission-card{background:white;border-radius:16px;padding:32px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:0.3s}
+    .mission-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(255,90,0,0.15);border-bottom:3px solid var(--primary)}
+    .mission-icon{font-size:48px;margin-bottom:16px}
+    .mission-card h3{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--dark)}
+    .mission-card p{font-size:14px;color:#666;line-height:1.7}
+    /* Team */
+    .section-title{text-align:center;margin-bottom:48px}
+    .section-title h2{font-size:36px;font-weight:800;color:var(--dark);margin-bottom:8px}
+    .section-title p{color:#888;font-size:16px}
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+    .team-card{background:white;border-radius:16px;padding:32px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:0.3s}
+    .team-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.12)}
+    .team-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,var(--primary),var(--secondary))}
+    .team-name{font-size:20px;font-weight:800;color:var(--dark);margin-bottom:4px}
+    .team-role{font-size:13px;color:var(--primary);font-weight:600;margin-bottom:8px}
+    .team-desc{font-size:13px;color:#888;line-height:1.6}
+    /* Tech Stack */
+    .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:80px}
+    .tech-item{background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.06);transition:0.2s}
+    .tech-item:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+    .tech-icon{font-size:32px;margin-bottom:8px}
+    .tech-name{font-size:13px;font-weight:700;color:var(--dark)}
+    .tech-desc{font-size:11px;color:#888;margin-top:2px}
+    /* Stats */
+    .stats-section{background:linear-gradient(135deg,var(--primary),#ff7a30);border-radius:20px;padding:60px;margin-bottom:80px;text-align:center}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .stat-item{color:white}
+    .stat-num{font-size:48px;font-weight:900;display:block}
+    .stat-label{font-size:14px;opacity:0.85}
+    @media(max-width:768px){
+      .mission-grid,.team-grid,.tech-grid{grid-template-columns:1fr 1fr}
+      .stats-grid{grid-template-columns:1fr 1fr;gap:20px}
+      .hero{padding:60px 20px}
+      .hero h1{font-size:32px}
+      .container{padding:40px 20px}
+      nav{padding:12px 20px}
+    }
+    @media(max-width:480px){
+      .mission-grid,.team-grid,.tech-grid,.stats-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">🧙 Wizard</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">Our Story</div>
+  <h1>About <span>Wizard</span></h1>
+  <p>India's AI-Powered E-Commerce Platform — built to make online shopping smarter, faster, and more personal.</p>
+</div>
+
+<div class="container">
+  <!-- Mission -->
+  <div class="section-title"><h2>Our Mission</h2><p>Building the future of online shopping</p></div>
+  <div class="mission-grid">
+    <div class="mission-card"><div class="mission-icon">🤖</div><h3>AI-First Shopping</h3><p>Our AI chatbot Wizzy helps you find products, track orders, and get support 24/7 — making shopping smarter.</p></div>
+    <div class="mission-card"><div class="mission-icon">💰</div><h3>Best Prices</h3><p>We guarantee the lowest prices with daily flash deals, coupon codes, and exclusive member discounts.</p></div>
+    <div class="mission-card"><div class="mission-icon">🚀</div><h3>Fast & Reliable</h3><p>Lightning-fast delivery with real-time order tracking using Leaflet.js maps across India.</p></div>
+  </div>
+
+  <!-- Team -->
+  <div class="section-title"><h2>Our Team</h2><p>The minds behind Wizard</p></div>
+  <div class="team-grid" style="grid-template-columns: repeat(2,1fr); max-width:700px; margin:0 auto 80px">
+    <div class="team-card">
+      <div class="team-avatar">👨‍💻</div>
+      <div class="team-name">Vishesh Singh</div>
+      <div class="team-role">Founder & Frontend Lead</div>
+      <div class="team-desc">Designed the complete UI/UX, built the frontend with modern web technologies, and integrated the AI chatbot experience.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨‍🔧</div>
+      <div class="team-name">Shivendu Raj</div>
+      <div class="team-role">Co-Founder & Backend Lead</div>
+      <div class="team-desc">Developed the Flask backend, MySQL database architecture, REST APIs, and the secure authentication system.</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item"><span class="stat-num">50K+</span><span class="stat-label">Products Listed</span></div>
+      <div class="stat-item"><span class="stat-num">1L+</span><span class="stat-label">Happy Customers</span></div>
+      <div class="stat-item"><span class="stat-num">4.8★</span><span class="stat-label">Average Rating</span></div>
+      <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Cities Served</span></div>
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="section-title"><h2>🛠️ Tech Stack</h2><p>Built with modern, free & open-source technologies</p></div>
+  <div class="tech-grid">
+    <div class="tech-item"><div class="tech-icon">🌐</div><div class="tech-name">HTML5 / CSS3</div><div class="tech-desc">Frontend Structure</div></div>
+    <div class="tech-item"><div class="tech-icon">⚡</div><div class="tech-name">JavaScript</div><div class="tech-desc">Frontend Logic</div></div>
+    <div class="tech-item"><div class="tech-icon">🐍</div><div class="tech-name">Python Flask</div><div class="tech-desc">Backend API</div></div>
+    <div class="tech-item"><div class="tech-icon">🗄️</div><div class="tech-name">MySQL</div><div class="tech-desc">Database</div></div>
+    <div class="tech-item"><div class="tech-icon">🤖</div><div class="tech-name">Groq / Gemini</div><div class="tech-desc">AI Chatbot (FREE)</div></div>
+    <div class="tech-item"><div class="tech-icon">🗺️</div><div class="tech-name">Leaflet.js</div><div class="tech-desc">Maps (OpenStreetMap)</div></div>
+    <div class="tech-item"><div class="tech-icon">🔐</div><div class="tech-name">Werkzeug</div><div class="tech-desc">Security & Auth</div></div>
+    <div class="tech-item"><div class="tech-icon">☁️</div><div class="tech-name">Render / Vercel</div><div class="tech-desc">Free Deployment</div></div>
+  </div>
+</div>
+
+<footer style="background:#0d0d0d;color:rgba(255,255,255,0.6);text-align:center;padding:30px">
+  <p>© 2025 Wizard E-Commerce. All Rights Reserved.</p>
+  <p style="margin-top:6px;font-size:13px">Gorakhpur, India</p>
+</footer>
+</body>
+</html>

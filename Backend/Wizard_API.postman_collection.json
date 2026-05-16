@@ -1,0 +1,484 @@
+{
+	"info": {
+		"name": "🧙 Wizard E-Commerce API",
+		"description": "Complete API collection for Wizard – AI Powered E-Commerce Platform.\n\nBase URL: http://localhost:5000\n\n**Auth Flow:** Register → Login (session cookie auto-saved) → Use authenticated endpoints.\n\n**Modules:** Auth, Products, Cart, Orders, Chatbot, Support, Admin",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{ "key": "base_url", "value": "http://localhost:5000" },
+		{ "key": "order_id", "value": "WIZ2026XXXXXX" },
+		{ "key": "product_id", "value": "1" },
+		{ "key": "cart_id", "value": "1" },
+		{ "key": "ticket_id", "value": "TKT00000001" }
+	],
+	"item": [
+		{
+			"name": "🏥 Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/health",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "🔐 Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/auth/register",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@wizard.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"test1234\",\n  \"confirm_password\": \"test1234\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/auth/login",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@wizard.com\",\n  \"password\": \"test1234\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Check Auth",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/auth/check",
+						"header": []
+					}
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/auth/profile",
+						"header": []
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"url": "{{base_url}}/api/auth/profile",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543210\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/auth/change-password",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"current_password\": \"test1234\",\n  \"new_password\": \"newpass1234\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/auth/logout",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "🛍️ Products",
+			"item": [
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/products/?category=all&search=&min_price=0&max_price=999999&sort=default&page=1&per_page=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", ""],
+							"query": [
+								{ "key": "category", "value": "all" },
+								{ "key": "search", "value": "" },
+								{ "key": "min_price", "value": "0" },
+								{ "key": "max_price", "value": "999999" },
+								{ "key": "sort", "value": "default", "description": "Options: default, price_asc, price_desc, rating, newest" },
+								{ "key": "page", "value": "1" },
+								{ "key": "per_page", "value": "20" }
+							]
+						},
+						"header": []
+					}
+				},
+				{
+					"name": "Get Single Product",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/products/{{product_id}}",
+						"header": []
+					}
+				},
+				{
+					"name": "Search Products",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/products/search?q=shoes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "search"],
+							"query": [{ "key": "q", "value": "shoes" }]
+						},
+						"header": []
+					}
+				},
+				{
+					"name": "Get Categories",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/products/categories",
+						"header": []
+					}
+				},
+				{
+					"name": "Get Featured Products",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/products/featured",
+						"header": []
+					}
+				},
+				{
+					"name": "Add to Wishlist",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/products/wishlist/add",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"product_id\": 1\n}"
+						}
+					}
+				},
+				{
+					"name": "Get Wishlist",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/products/wishlist",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "🛒 Cart",
+			"item": [
+				{
+					"name": "Get Cart",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/cart/",
+						"header": []
+					}
+				},
+				{
+					"name": "Add to Cart",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/cart/add",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"product_id\": 1,\n  \"quantity\": 1\n}"
+						}
+					}
+				},
+				{
+					"name": "Update Cart Item",
+					"request": {
+						"method": "PUT",
+						"url": "{{base_url}}/api/cart/update",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cart_id\": 1,\n  \"quantity\": 3\n}"
+						}
+					}
+				},
+				{
+					"name": "Remove Cart Item",
+					"request": {
+						"method": "DELETE",
+						"url": "{{base_url}}/api/cart/remove/{{cart_id}}",
+						"header": []
+					}
+				},
+				{
+					"name": "Clear Cart",
+					"request": {
+						"method": "DELETE",
+						"url": "{{base_url}}/api/cart/clear",
+						"header": []
+					}
+				},
+				{
+					"name": "Get Cart Count",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/cart/count",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "📦 Orders",
+			"item": [
+				{
+					"name": "Place Order",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/orders/place",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"payment_method\": \"cod\",\n  \"address\": {\n    \"name\": \"Test User\",\n    \"phone\": \"9876543210\",\n    \"street\": \"123 Main Road\",\n    \"city\": \"Gorakhpur\",\n    \"state\": \"Uttar Pradesh\",\n    \"pincode\": \"273001\"\n  }\n}"
+						}
+					}
+				},
+				{
+					"name": "Order History",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/orders/history",
+						"header": []
+					}
+				},
+				{
+					"name": "Track Order",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/orders/track/{{order_id}}",
+						"header": []
+					}
+				},
+				{
+					"name": "Cancel Order",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/orders/cancel/{{order_id}}",
+						"header": []
+					}
+				},
+				{
+					"name": "Save Address",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/orders/address/save",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Home Address\",\n  \"phone\": \"9876543210\",\n  \"street\": \"456 Park Avenue\",\n  \"city\": \"Lucknow\",\n  \"state\": \"Uttar Pradesh\",\n  \"pincode\": \"226001\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Get Saved Addresses",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/orders/addresses",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "💬 Chatbot",
+			"item": [
+				{
+					"name": "Send Message",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/chatbot/chat",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Hello! What products do you have?\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Get Chat History",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/chatbot/history",
+						"header": []
+					}
+				},
+				{
+					"name": "Clear Chat",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/chatbot/clear",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "🎫 Support",
+			"item": [
+				{
+					"name": "Submit Ticket",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/support/ticket",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@wizard.com\",\n  \"phone\": \"9876543210\",\n  \"subject\": \"Order not received\",\n  \"message\": \"My order WIZ2026XXXXXX has not been delivered yet.\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Get My Tickets",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/support/tickets",
+						"header": []
+					}
+				},
+				{
+					"name": "Get FAQ",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/support/faq",
+						"header": []
+					}
+				}
+			]
+		},
+		{
+			"name": "⚙️ Admin",
+			"description": "Requires admin session. Login with an admin account first.",
+			"item": [
+				{
+					"name": "Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/admin/dashboard",
+						"header": []
+					}
+				},
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/admin/products",
+						"header": []
+					}
+				},
+				{
+					"name": "Add Product",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/admin/products/add",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"New Premium Product\",\n  \"description\": \"A brand new product for Wizard store\",\n  \"price\": 1999,\n  \"original_price\": 2999,\n  \"category\": \"Electronics\",\n  \"subcategory\": \"Gadgets\",\n  \"image_url\": \"https://via.placeholder.com/400\",\n  \"badge\": \"New\",\n  \"rating\": 4.5,\n  \"stock\": 50\n}"
+						}
+					}
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"url": "{{base_url}}/api/admin/products/{{product_id}}",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Product Name\",\n  \"description\": \"Updated description\",\n  \"price\": 1499,\n  \"original_price\": 2499,\n  \"category\": \"Electronics\",\n  \"subcategory\": \"Gadgets\",\n  \"image_url\": \"https://via.placeholder.com/400\",\n  \"badge\": \"Sale\",\n  \"stock\": 75,\n  \"is_active\": true\n}"
+						}
+					}
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"url": "{{base_url}}/api/admin/products/{{product_id}}",
+						"header": []
+					}
+				},
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/admin/orders?status=",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "orders"],
+							"query": [{ "key": "status", "value": "", "description": "Filter: ordered, packed, shipped, out_for_delivery, delivered, cancelled" }]
+						},
+						"header": []
+					}
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/admin/orders/update-status",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"order_id\": \"WIZ2026XXXXXX\",\n  \"status\": \"shipped\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/admin/users",
+						"header": []
+					}
+				},
+				{
+					"name": "Get Support Tickets",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/admin/support-tickets",
+						"header": []
+					}
+				},
+				{
+					"name": "Update Ticket Status",
+					"request": {
+						"method": "POST",
+						"url": "{{base_url}}/api/admin/support-tickets/update",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ticket_id\": \"TKT00000001\",\n  \"status\": \"resolved\"\n}"
+						}
+					}
+				}
+			]
+		}
+	]
+}

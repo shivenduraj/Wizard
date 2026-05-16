@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register – Wizard</title>
+  <meta name="description" content="Login or create your Wizard account to shop India's best AI-powered e-commerce platform.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#0d0d0d 0%,#1a1a2e 50%,#16213e 100%);}
+    .auth-container{width:100%;max-width:960px;min-height:560px;display:flex;
+      background:white;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.4);}
+    .auth-left{width:50%;padding:50px;display:flex;flex-direction:column;justify-content:center;}
+    .auth-right{width:50%;background:linear-gradient(135deg,#ff5a00,#ff7a30,#8706f7);
+      display:flex;align-items:center;justify-content:center;flex-direction:column;
+      padding:40px;color:white;position:relative;overflow:hidden;}
+    .auth-right::before{content:'';position:absolute;width:300px;height:300px;
+      background:rgba(255,255,255,0.08);border-radius:50%;top:-80px;right:-80px;}
+    .auth-right::after{content:'';position:absolute;width:200px;height:200px;
+      background:rgba(255,255,255,0.06);border-radius:50%;bottom:-60px;left:-60px;}
+    .auth-right h2{font-size:36px;font-weight:900;margin-bottom:16px;z-index:1}
+    .auth-right p{font-size:16px;opacity:0.85;line-height:1.7;z-index:1;text-align:center}
+    .brand{font-size:28px;font-weight:900;color:#ff5a00;margin-bottom:24px;
+      display:flex;align-items:center;gap:8px}
+    h1{font-size:26px;font-weight:800;color:#0d0d0d;margin-bottom:6px}
+    .subtitle{color:#888;font-size:14px;margin-bottom:28px}
+    /* Tabs */
+    .auth-tabs{display:flex;gap:0;margin-bottom:28px;border-radius:12px;
+      background:#f4f4f4;padding:4px;}
+    .tab-btn{flex:1;padding:10px;border:none;background:none;border-radius:10px;
+      font-size:14px;font-weight:600;cursor:pointer;color:#888;transition:0.3s;}
+    .tab-btn.active{background:white;color:#ff5a00;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    /* Input Groups */
+    .form-section{display:none}
+    .form-section.active{display:block}
+    .input-group{position:relative;margin-bottom:16px}
+    .input-group i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#aaa;font-size:16px}
+    .input-group input{width:100%;padding:12px 14px 12px 42px;border:2px solid #eee;
+      border-radius:10px;font-size:14px;outline:none;transition:0.3s;background:#fafafa}
+    .input-group input:focus{border-color:#ff5a00;background:white;box-shadow:0 0 0 3px rgba(255,90,0,0.1)}
+    .forgot{text-align:right;font-size:13px;color:#ff5a00;cursor:pointer;margin-bottom:20px;font-weight:600}
+    .submit-btn{width:100%;padding:14px;background:#ff5a00;color:white;border:none;
+      border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:0.3s;
+      display:flex;align-items:center;justify-content:center;gap:10px}
+    .submit-btn:hover{background:#e64a00;transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,90,0,0.4)}
+    .or-divider{text-align:center;margin:20px 0;color:#aaa;font-size:13px;
+      display:flex;align-items:center;gap:10px}
+    .or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:#eee}
+    .social-btns{display:flex;gap:10px;margin-bottom:16px}
+    .social-btn{flex:1;padding:11px;border:2px solid #eee;background:white;
+      border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;
+      transition:0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+    .social-btn:hover{border-color:#ff5a00;color:#ff5a00}
+    .error-msg{background:#fff5f5;color:#d63031;padding:10px 14px;border-radius:8px;
+      font-size:13px;margin-bottom:14px;border-left:3px solid #d63031;display:none}
+    .success-msg{background:#f0fff4;color:#00b894;padding:10px 14px;border-radius:8px;
+      font-size:13px;margin-bottom:14px;border-left:3px solid #00b894;display:none}
+    .spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,0.3);
+      border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .strength-bar{height:4px;background:#eee;border-radius:2px;margin-top:4px;overflow:hidden}
+    .strength-fill{height:100%;border-radius:2px;transition:0.3s;width:0}
+    @media(max-width:768px){
+      .auth-container{flex-direction:column;max-width:420px}
+      .auth-left,.auth-right{width:100%}
+      .auth-right{padding:30px;min-height:180px}
+      .auth-right h2{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+<div id="toast-container" style="position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px"></div>
+
+<div class="auth-container">
+  <!-- LEFT: Form -->
+  <div class="auth-left">
+    <div class="brand">🧙 Wizard</div>
+    <h1 id="form-title">Welcome Back!</h1>
+    <p class="subtitle" id="form-subtitle">Login to continue your shopping journey</p>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" id="login-tab" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" id="register-tab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="error-msg" class="error-msg"></div>
+    <div id="success-msg" class="success-msg"></div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-section active" id="login-form">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="login-email" placeholder="Email address" required autocomplete="email">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="login-pass" placeholder="Password" required>
+        <i class="fas fa-eye" id="login-eye" onclick="togglePwd('login-pass','login-eye')" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:#aaa;left:auto"></i>
+      </div>
+      <div class="forgot" onclick="showToast('Password reset email sent! (Demo)', 'info')">Forgot Password?</div>
+      <button class="submit-btn" onclick="doLogin()" id="login-btn">
+        <span>Login to Wizard</span>
+        <div class="spinner" id="login-spinner"></div>
+      </button>
+      <div class="or-divider">Or continue with</div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="showToast('Google login coming soon!', 'info')"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+        <button class="social-btn" onclick="showToast('Facebook login coming soon!', 'info')"><i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook</button>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="form-section" id="register-form">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="reg-name" placeholder="Full Name" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="reg-email" placeholder="Email address" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="reg-phone" placeholder="Phone number (10 digits)">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="reg-pass" placeholder="Password (min 6 chars)" oninput="checkStrength(this.value)">
+        <i class="fas fa-eye" id="reg-eye" onclick="togglePwd('reg-pass','reg-eye')" style="position:absolute;right:14px;top:38%;transform:translateY(-50%);cursor:pointer;color:#aaa;left:auto"></i>
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-check-circle"></i>
+        <input type="password" id="reg-confirm" placeholder="Confirm Password">
+      </div>
+      <button class="submit-btn" onclick="doRegister()" id="reg-btn">
+        <span>Create Account</span>
+        <div class="spinner" id="reg-spinner"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Brand panel -->
+  <div class="auth-right">
+    <div style="font-size:72px;margin-bottom:16px">🧙</div>
+    <h2>Wizard</h2>
+    <p>India's AI-Powered E-Commerce Platform.<br><br>
+       🚀 Fast Delivery<br>
+       🔒 Secure Payments<br>
+       🤖 AI Shopping Assistant<br>
+       🔄 Easy 7-Day Returns</p>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+function showToast(msg, type='success') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  const icons = {success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  t.style.cssText = `background:white;padding:14px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.15);display:flex;align-items:center;gap:10px;min-width:260px;border-left:4px solid ${type==='success'?'#00b894':type==='error'?'#d63031':type==='info'?'#0984e3':'#fdcb6e'}`;
+  t.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(), 3500);
+}
+
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('login-tab').classList.toggle('active', isLogin);
+  document.getElementById('register-tab').classList.toggle('active', !isLogin);
+  document.getElementById('login-form').classList.toggle('active', isLogin);
+  document.getElementById('register-form').classList.toggle('active', !isLogin);
+  document.getElementById('form-title').textContent = isLogin ? 'Welcome Back!' : 'Create Account';
+  document.getElementById('form-subtitle').textContent = isLogin ? 'Login to continue your shopping' : 'Join Wizard for amazing deals!';
+  clearMessages();
+}
+
+function clearMessages() {
+  document.getElementById('error-msg').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'none';
+}
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg; el.style.display = 'block';
+  document.getElementById('success-msg').style.display = 'none';
+}
+function showSuccess(msg) {
+  const el = document.getElementById('success-msg');
+  el.textContent = msg; el.style.display = 'block';
+  document.getElementById('error-msg').style.display = 'none';
+}
+
+function setLoading(btnId, spinnerId, loading) {
+  const btn = document.getElementById(btnId);
+  const spinner = document.getElementById(spinnerId);
+  btn.disabled = loading;
+  spinner.style.display = loading ? 'block' : 'none';
+}
+
+function checkStrength(pwd) {
+  const fill = document.getElementById('strength-fill');
+  let score = 0;
+  if (pwd.length >= 6) score++;
+  if (pwd.length >= 10) score++;
+  if (/[A-Z]/.test(pwd)) score++;
+  if (/[0-9]/.test(pwd)) score++;
+  if (/[^A-Za-z0-9]/.test(pwd)) score++;
+  const colors = ['#d63031','#e17055','#fdcb6e','#00b894','#00b894'];
+  fill.style.width = (score * 20) + '%';
+  fill.style.background = colors[score - 1] || '#eee';
+}
+
+function togglePwd(inputId, iconId) {
+  const inp = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if (inp.type === 'password') { inp.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+  else { inp.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
+}
+
+async function doLogin() {
+  clearMessages();
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (!email || !pass) { showError('Please fill in all fields'); return; }
+  setLoading('login-btn', 'login-spinner', true);
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showSuccess(data.message);
+      showToast(data.message, 'success');
+      setTimeout(() => window.location.href = 'index.html', 1200);
+    } else {
+      showError(data.message || 'Login failed');
+    }
+  } catch (e) {
+    showError('Cannot connect to server. Please ensure backend is running.');
+  }
+  setLoading('login-btn', 'login-spinner', false);
+}
+
+async function doRegister() {
+  clearMessages();
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  if (!name || !email || !pass) { showError('Please fill all required fields'); return; }
+  if (pass !== confirm) { showError('Passwords do not match'); return; }
+  if (pass.length < 6) { showError('Password must be at least 6 characters'); return; }
+  setLoading('reg-btn', 'reg-spinner', true);
+  try {
+    const res = await fetch(`${API}/auth/register`, {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, password: pass, confirm_password: confirm })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showSuccess(data.message);
+      showToast('Account created! Welcome to Wizard! 🧙', 'success');
+      setTimeout(() => window.location.href = 'index.html', 1500);
+    } else {
+      showError(data.message || 'Registration failed');
+    }
+  } catch (e) {
+    showError('Cannot connect to server. Please ensure backend is running.');
+  }
+  setLoading('reg-btn', 'reg-spinner', false);
+}
+
+// Check if already logged in
+fetch(`${API}/auth/check`, { credentials: 'include' })
+  .then(r => r.json())
+  .then(d => { if (d.logged_in) window.location.href = 'index.html'; })
+  .catch(() => {});
+
+// Enter key support
+document.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    const activeForm = document.querySelector('.form-section.active');
+    if (activeForm.id === 'login-form') doLogin();
+    else doRegister();
+  }
+});
+
+// Pre-fill if URL has tab=register
+if (new URLSearchParams(location.search).get('tab') === 'register') switchTab('register');
+</script>
+</body>
+</html>

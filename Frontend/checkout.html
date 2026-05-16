@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – Wizard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{background:#f8f9fa;color:#2d2d2d}
+    :root{--primary:#ff5a00;--dark:#0d0d0d;--border:#e8e8e8;--success:#00b894}
+    nav{background:white;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;
+      box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
+    .nav-logo{font-size:22px;font-weight:900;color:var(--primary);text-decoration:none}
+    .steps{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+    .step{padding:6px 14px;border-radius:20px;background:#f4f4f4;color:#888}
+    .step.active{background:var(--primary);color:white}
+    .step.done{background:var(--success);color:white}
+    .container{max-width:1100px;margin:0 auto;padding:40px 20px}
+    h1{font-size:28px;font-weight:800;margin-bottom:32px;color:var(--dark)}
+    .checkout-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+    .card{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      padding:28px;margin-bottom:20px}
+    .card h2{font-size:18px;font-weight:800;margin-bottom:20px;color:var(--dark);
+      display:flex;align-items:center;gap:8px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    label{font-size:13px;font-weight:600;color:#555}
+    input,select,textarea{padding:11px 14px;border:2px solid var(--border);border-radius:10px;
+      font-size:14px;outline:none;transition:0.2s;font-family:inherit;background:white}
+    input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,90,0,0.1)}
+    /* Payment Methods */
+    .payment-options{display:flex;flex-direction:column;gap:10px}
+    .payment-option{display:flex;align-items:center;gap:14px;padding:14px 16px;
+      border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:0.2s}
+    .payment-option:hover,.payment-option.selected{border-color:var(--primary);background:rgba(255,90,0,0.04)}
+    .payment-option input[type=radio]{width:18px;height:18px;accent-color:var(--primary)}
+    .payment-icon{font-size:22px;width:36px;text-align:center}
+    .payment-label strong{display:block;font-size:15px;font-weight:700}
+    .payment-label small{font-size:12px;color:#888}
+    /* UPI QR */
+    .qr-section{text-align:center;padding:24px;background:#f8f9fa;border-radius:12px;
+      margin-top:12px;display:none}
+    .qr-img{width:160px;height:160px;background:linear-gradient(135deg,#f8f9fa,#e8e8e8);
+      border-radius:10px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+      font-size:80px;border:2px solid var(--border)}
+    /* Summary */
+    .summary-card{position:sticky;top:90px}
+    .summary-item{display:flex;gap:12px;margin-bottom:16px;align-items:center}
+    .summary-item img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#f4f4f4}
+    .summary-item-info{flex:1}
+    .summary-item-info .name{font-size:14px;font-weight:600;color:var(--dark)}
+    .summary-item-info .meta{font-size:12px;color:#888}
+    .summary-item .item-total{font-weight:700;color:var(--primary);white-space:nowrap}
+    .divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+    .total-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px}
+    .grand-total{font-size:22px;font-weight:800;color:var(--dark);display:flex;
+      justify-content:space-between;border-top:2px solid var(--border);padding-top:14px;margin-top:8px}
+    .grand-total span:last-child{color:var(--primary)}
+    .place-btn{width:100%;padding:16px;background:var(--primary);color:white;
+      border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;
+      transition:0.3s;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+    .place-btn:hover{background:#e64a00;transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,90,0,0.35)}
+    .place-btn:disabled{background:#ccc;cursor:not-allowed;transform:none}
+    /* Success Modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;
+      display:none;align-items:center;justify-content:center}
+    .modal-overlay.show{display:flex}
+    .modal{background:white;border-radius:24px;padding:48px 40px;text-align:center;
+      max-width:480px;width:90%;animation:pop 0.4s ease}
+    @keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+    .success-icon{font-size:80px;margin-bottom:16px;animation:bounce 0.6s ease 0.2s both}
+    @keyframes bounce{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+    .modal h2{font-size:28px;font-weight:900;color:var(--dark);margin-bottom:8px}
+    .modal p{color:#666;line-height:1.6;margin-bottom:20px}
+    .order-id-box{background:#f8f9fa;border-radius:10px;padding:14px;font-size:20px;
+      font-weight:800;color:var(--primary);margin-bottom:20px;letter-spacing:1px}
+    .modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .modal-btn{padding:12px 24px;border-radius:10px;font-size:14px;font-weight:700;
+      cursor:pointer;transition:0.2s;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .btn-primary{background:var(--primary);color:white}
+    .btn-outline{background:white;color:var(--primary);border:2px solid var(--primary)}
+    .toast-container{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+    .toast{background:white;padding:14px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.15);
+      display:flex;align-items:center;gap:10px;min-width:260px;animation:slide-in 0.3s ease;border-left:4px solid #00b894}
+    .toast.error{border-left-color:#d63031}
+    @keyframes slide-in{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+    @media(max-width:768px){
+      .checkout-grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      nav{padding:12px 20px}
+      .steps{display:none}
+    }
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toast-container"></div>
+<nav>
+  <a href="index.html" class="nav-logo">🧙 Wizard</a>
+  <div class="steps">
+    <span class="step done">🛒 Cart</span>
+    <span>›</span>
+    <span class="step active">📋 Checkout</span>
+    <span>›</span>
+    <span class="step">✅ Confirm</span>
+  </div>
+</nav>
+<div class="container">
+  <h1>📋 Checkout</h1>
+  <div class="checkout-grid">
+    <div>
+      <!-- Delivery Address -->
+      <div class="card">
+        <h2><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> Delivery Address</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="addr-name" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="addr-phone" placeholder="10-digit mobile number">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Street Address *</label>
+          <input type="text" id="addr-street" placeholder="House/Flat no., Street, Colony">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="addr-city" placeholder="City">
+          </div>
+          <div class="form-group">
+            <label>State *</label>
+            <select id="addr-state">
+              <option value="">Select State</option>
+              <option>Uttar Pradesh</option><option>Delhi</option><option>Maharashtra</option>
+              <option>Karnataka</option><option>Tamil Nadu</option><option>Rajasthan</option>
+              <option>Gujarat</option><option>West Bengal</option><option>Bihar</option>
+              <option>Madhya Pradesh</option><option>Andhra Pradesh</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="max-width:200px">
+          <label>PIN Code *</label>
+          <input type="text" id="addr-pin" placeholder="6-digit PIN code" maxlength="6">
+        </div>
+      </div>
+      <!-- Payment Method -->
+      <div class="card">
+        <h2><i class="fas fa-credit-card" style="color:var(--primary)"></i> Payment Method</h2>
+        <div class="payment-options">
+          <label class="payment-option selected" id="opt-cod" onclick="selectPayment('cod')">
+            <input type="radio" name="payment" value="cod" checked>
+            <span class="payment-icon">💵</span>
+            <div class="payment-label">
+              <strong>Cash on Delivery (COD)</strong>
+              <small>Pay when your order arrives. No extra charges!</small>
+            </div>
+          </label>
+          <label class="payment-option" id="opt-upi" onclick="selectPayment('upi')">
+            <input type="radio" name="payment" value="upi">
+            <span class="payment-icon">📱</span>
+            <div class="payment-label">
+              <strong>UPI Payment</strong>
+              <small>GPay, PhonePe, Paytm – Instant & Secure</small>
+            </div>
+          </label>
+          <label class="payment-option" id="opt-card" onclick="selectPayment('card')">
+            <input type="radio" name="payment" value="card">
+            <span class="payment-icon">💳</span>
+            <div class="payment-label">
+              <strong>Credit / Debit Card</strong>
+              <small>Visa, Mastercard, RuPay supported</small>
+            </div>
+          </label>
+        </div>
+        <!-- UPI QR Code -->
+        <div class="qr-section" id="qr-section">
+          <p style="font-weight:700;margin-bottom:12px">Scan QR to Pay (Simulation)</p>
+          <div class="qr-img">📱</div>
+          <p style="font-size:13px;color:#888">UPI ID: <strong>wizard@upi</strong></p>
+          <p style="font-size:12px;color:#aaa;margin-top:6px">This is a demo QR for project presentation</p>
+        </div>
+      </div>
+    </div>
+    <!-- Order Summary -->
+    <div class="summary-card">
+      <div class="card">
+        <h2><i class="fas fa-receipt" style="color:var(--primary)"></i> Order Summary</h2>
+        <div id="summary-items">
+          <div style="text-align:center;color:#aaa;padding:20px">Loading items...</div>
+        </div>
+        <hr class="divider">
+        <div class="total-row"><span>Subtotal</span><span id="subtotal-val">₹0</span></div>
+        <div class="total-row"><span>Delivery</span><span id="delivery-val" style="color:#00b894">FREE</span></div>
+        <div class="total-row" style="color:#00b894;font-weight:600"><span>💰 You Save</span><span id="savings-val">₹0</span></div>
+        <div class="grand-total">
+          <span>Grand Total</span><span id="grand-total-val">₹0</span>
+        </div>
+        <button class="place-btn" id="place-btn" onclick="placeOrder()">
+          <i class="fas fa-lock"></i> Place Order
+        </button>
+        <div style="text-align:center;margin-top:12px;font-size:11px;color:#aaa">
+          <i class="fas fa-shield-alt"></i> SSL Secured · COD Available · Easy Returns
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Success Modal -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="success-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your order has been confirmed and will be delivered in 3-5 days.</p>
+    <div class="order-id-box" id="modal-order-id">WIZ2024XXXXXX</div>
+    <p style="font-size:13px;color:#888">📦 <span id="modal-delivery">Estimated delivery: Soon</span></p>
+    <div class="modal-btns" style="margin-top:20px">
+      <a href="track.html" class="modal-btn btn-primary" id="track-link">
+        <i class="fas fa-map-marker-alt"></i> Track Order
+      </a>
+      <a href="index.html" class="modal-btn btn-outline">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+const API = 'http://localhost:5000/api';
+let selectedPayment = 'cod';
+let cartData = [];
+function showToast(msg, type='success') {
+  const colors = {success:'#00b894',error:'#d63031',info:'#0984e3'};
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.style.borderLeftColor = colors[type];
+  t.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  c.appendChild(t); setTimeout(()=>t.remove(), 3200);
+}
+function selectPayment(method) {
+  selectedPayment = method;
+  ['cod','upi','card'].forEach(m => {
+    document.getElementById(`opt-${m}`)?.classList.toggle('selected', m === method);
+  });
+  document.getElementById('qr-section').style.display = method === 'upi' ? 'block' : 'none';
+}
+async function loadCartSummary() {
+  try {
+    const res = await fetch(`${API}/cart/`, { credentials: 'include' });
+    const data = await res.json();
+    if (data.success && data.items.length > 0) {
+      renderSummary(data.items, data.total);
+      return;
+    }
+  } catch(e) {}
+  // Local cart fallback
+  const local = JSON.parse(localStorage.getItem('wizard_cart') || '[]');
+  const items = local.map(i => ({name:i.name, price:i.price, quantity:i.qty, image_url:''}));
+  const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
+  renderSummary(items, total);
+}
+function renderSummary(items, total) {
+  cartData = items;
+  const delivery = total >= 499 ? 0 : 49;
+  const savings = items.reduce((s, i) => s + (i.original_price ? (i.original_price - i.price) * i.quantity : 0), 0);
+  document.getElementById('summary-items').innerHTML = items.map(i => `
+    <div class="summary-item">
+      <img src="${i.image_url || 'images/men.jpeg'}" onerror="this.src='images/men.jpeg'" alt="${i.name}">
+      <div class="summary-item-info">
+        <div class="name">${i.name}</div>
+        <div class="meta">Qty: ${i.quantity}</div>
+      </div>
+      <div class="item-total">₹${(i.price * i.quantity).toLocaleString('en-IN')}</div>
+    </div>`).join('');
+  document.getElementById('subtotal-val').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('delivery-val').textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
+  document.getElementById('savings-val').textContent = savings > 0 ? `-₹${savings.toLocaleString('en-IN')}` : '₹0';
+  document.getElementById('grand-total-val').textContent = `₹${(total + delivery).toLocaleString('en-IN')}`;
+}
+async function placeOrder() {
+  const name = document.getElementById('addr-name').value.trim();
+  const phone = document.getElementById('addr-phone').value.trim();
+  const street = document.getElementById('addr-street').value.trim();
+  const city = document.getElementById('addr-city').value.trim();
+  const state = document.getElementById('addr-state').value;
+  const pin = document.getElementById('addr-pin').value.trim();
+  if (!name || !phone || !street || !city || !state || !pin) {
+    showToast('Please fill all delivery address fields!', 'error'); return;
+  }
+  if (!/^\d{6}$/.test(pin)) { showToast('Enter valid 6-digit PIN code', 'error'); return; }
+  if (!/^\d{10}$/.test(phone)) { showToast('Enter valid 10-digit phone number', 'error'); return; }
+  const btn = document.getElementById('place-btn');
+  btn.disabled = true; btn.innerHTML = '⏳ Placing Order...';
+  try {
+    const res = await fetch(`${API}/orders/place`, {
+      method: 'POST', credentials: 'include',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        address: {name, phone, street, city, state, pincode: pin},
+        payment_method: selectedPayment
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('modal-order-id').textContent = data.order.order_id;
+      document.getElementById('modal-delivery').textContent = `Estimated delivery: ${data.order.estimated_delivery}`;
+      document.getElementById('track-link').href = `track.html?order=${data.order.order_id}`;
+      document.getElementById('success-modal').classList.add('show');
+      localStorage.removeItem('wizard_cart');
+    } else {
+      showToast(data.message || 'Order failed. Please try again.', 'error');
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-lock"></i> Place Order';
+    }
+  } catch(e) {
+    // Demo mode - simulate success
+    const orderId = 'WIZ2024' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    document.getElementById('modal-order-id').textContent = orderId;
+    document.getElementById('modal-delivery').textContent = 'Estimated delivery: 3-5 business days';
+    document.getElementById('track-link').href = `track.html?order=${orderId}`;
+    document.getElementById('success-modal').classList.add('show');
+    localStorage.removeItem('wizard_cart');
+  }
+}
+loadCartSummary();
+</script>
+</body>
+</html>

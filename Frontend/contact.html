@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & Support – Wizard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Leaflet for map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{background:#f8f9fa}
+    :root{--primary:#ff5a00;--dark:#0d0d0d;--border:#e8e8e8}
+    nav{background:white;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
+    .nav-logo{font-size:22px;font-weight:900;color:var(--primary);text-decoration:none}
+    .nav-links a{margin-left:20px;text-decoration:none;color:#555;font-size:14px;font-weight:600}
+    .nav-links a:hover{color:var(--primary)}
+    .hero{background:linear-gradient(135deg,var(--primary),#ff7a30);color:white;padding:80px 60px;text-align:center}
+    .hero h1{font-size:44px;font-weight:900;margin-bottom:12px}
+    .hero p{font-size:18px;opacity:0.88}
+    .container{max-width:1100px;margin:0 auto;padding:60px 20px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;margin-bottom:60px}
+    .card{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:32px}
+    .card h2{font-size:20px;font-weight:800;margin-bottom:24px;color:var(--dark);display:flex;align-items:center;gap:8px}
+    .contact-item{display:flex;align-items:center;gap:16px;padding:16px;border-radius:12px;margin-bottom:12px;background:#f8f9fa;transition:0.2s}
+    .contact-item:hover{background:rgba(255,90,0,0.06)}
+    .contact-icon{width:48px;height:48px;background:var(--primary);color:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .contact-label{font-size:12px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+    .contact-val{font-size:15px;font-weight:700;color:var(--dark)}
+    .talk-btn{width:100%;margin-top:20px;padding:14px;background:linear-gradient(135deg,var(--primary),#ff7a30);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+    .talk-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,90,0,0.35)}
+    /* Form */
+    .form-group{margin-bottom:16px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+    label{font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:5px}
+    input,select,textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;outline:none;transition:0.2s;font-family:inherit}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,90,0,0.1)}
+    .submit-btn{width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:0.2s}
+    .submit-btn:hover{background:#e64a00;transform:translateY(-1px)}
+    /* FAQ */
+    .faq-section{margin-bottom:60px}
+    .faq-section h2{font-size:28px;font-weight:800;text-align:center;margin-bottom:32px;color:var(--dark)}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .faq-item{background:white;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.06);overflow:hidden}
+    .faq-q{padding:16px 20px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:0.2s;font-size:14px}
+    .faq-q:hover{background:rgba(255,90,0,0.04);color:var(--primary)}
+    .faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s;font-size:13px;color:#666;line-height:1.7}
+    .faq-a.open{max-height:200px;padding:0 20px 16px}
+    #contact-map{height:280px;border-radius:12px;margin-top:32px}
+    .success-box{background:#f0fff4;color:#00b894;padding:14px;border-radius:10px;font-weight:600;text-align:center;display:none;margin-top:12px;border:1px solid #b2f0dc}
+    @media(max-width:768px){
+      .contact-grid{grid-template-columns:1fr}
+      .faq-grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .hero{padding:50px 20px}
+      nav{padding:12px 20px}
+      .hero h1{font-size:28px}
+      .container{padding:40px 20px}
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">🧙 Wizard</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>💬 Contact & Support</h1>
+  <p>We're here to help! Reach us anytime.</p>
+</div>
+
+<div class="container">
+  <div class="contact-grid">
+    <!-- Contact Info -->
+    <div class="card">
+      <h2><i class="fas fa-headset" style="color:var(--primary)"></i> Get in Touch</h2>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div><div class="contact-label">Phone</div><div class="contact-val">+91 7348016634</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div><div class="contact-label">Email</div><div class="contact-val">visheshsingh247@gmail.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><div class="contact-label">Address</div><div class="contact-val">123 Shopping St., Gorakhpur, UP</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div><div class="contact-label">Support Hours</div><div class="contact-val">Mon–Sat, 9AM – 8PM</div></div>
+      </div>
+      <button class="talk-btn" onclick="window.location.href='index.html#chatbox'; setTimeout(()=>toggleChat&&toggleChat(),500)">
+        <i class="fas fa-robot"></i> Talk to AI Agent (Wizzy)
+      </button>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="card">
+      <h2><i class="fas fa-paper-plane" style="color:var(--primary)"></i> Send a Message</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="c-name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="c-email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="c-phone" placeholder="10-digit number">
+        </div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <select id="c-subject">
+            <option value="">Select subject</option>
+            <option>Order Issue</option>
+            <option>Return/Refund</option>
+            <option>Payment Problem</option>
+            <option>Product Inquiry</option>
+            <option>Delivery Issue</option>
+            <option>Complaint</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea id="c-message" rows="4" placeholder="Describe your issue or question..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitTicket()">
+        <i class="fas fa-paper-plane"></i> Submit Ticket
+      </button>
+      <div class="success-box" id="success-box">✅ Ticket submitted! We'll respond within 24 hours.</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-grid" id="faq-grid">
+      <!-- FAQs loaded from JS -->
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div style="background:white;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.08)">
+    <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--dark)">
+      <i class="fas fa-map" style="color:var(--primary)"></i> Our Location
+      <small style="font-size:12px;font-weight:400;color:#aaa;margin-left:8px">Powered by OpenStreetMap (FREE)</small>
+    </h2>
+    <div id="contact-map"></div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+const FAQS = [
+  {q:'How do I track my order?', a:'Go to My Orders page and click "Track Order". You\'ll see live status with map tracking!'},
+  {q:'What is the return policy?', a:'7-day easy returns on all products. Items must be unused in original packaging. Refund in 5-7 business days.'},
+  {q:'Is Cash on Delivery available?', a:'Yes! COD is available for all pin codes across India at no extra charge.'},
+  {q:'How long does delivery take?', a:'Metro cities: 2-3 days. Other cities: 3-5 days. Remote areas: 5-7 days. FREE shipping above ₹499.'},
+  {q:'Are my payments secure?', a:'Yes! All payments are encrypted with 256-bit SSL. We support UPI, Cards, COD and Net Banking.'},
+  {q:'How do I cancel my order?', a:'Go to My Orders → Click Cancel (available before dispatch). Full refund processed in 5-7 days.'},
+  {q:'What payment methods are accepted?', a:'COD, UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, Net Banking.'},
+  {q:'How do I get a refund?', a:'After return pickup, refund is credited to your original payment method within 5-7 business days.'}
+];
+
+function renderFAQs() {
+  document.getElementById('faq-grid').innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>❓ ${f.q}</span>
+        <i class="fas fa-chevron-down" id="faq-icon-${i}" style="font-size:12px;transition:0.3s;color:var(--primary)"></i>
+      </div>
+      <div class="faq-a" id="faq-a-${i}">${f.a}</div>
+    </div>`).join('');
+}
+
+function toggleFAQ(i) {
+  const ans = document.getElementById(`faq-a-${i}`);
+  const icon = document.getElementById(`faq-icon-${i}`);
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('[id^=faq-icon-]').forEach(el => el.style.transform = '');
+  if (!isOpen) { ans.classList.add('open'); icon.style.transform = 'rotate(180deg)'; }
+}
+
+async function submitTicket() {
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const subject = document.getElementById('c-subject').value;
+  const message = document.getElementById('c-message').value.trim();
+  if (!name || !email || !subject || !message) { alert('Please fill all required fields'); return; }
+  try {
+    await fetch(`${API}/support/ticket`, {
+      method:'POST', credentials:'include',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({name, email, phone, subject, message})
+    });
+  } catch(e) {}
+  document.getElementById('success-box').style.display = 'block';
+  ['c-name','c-email','c-phone','c-message'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('c-subject').value = '';
+  setTimeout(() => document.getElementById('success-box').style.display = 'none', 5000);
+}
+
+// Initialize Leaflet Map (OpenStreetMap - FREE)
+const map = L.map('contact-map').setView([26.7606, 83.3732], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+const icon = L.divIcon({html:'🧙', className:'', iconSize:[30,30]});
+L.marker([26.7606, 83.3732], {icon})
+  .addTo(map)
+  .bindPopup('<strong>Wizard HQ</strong><br>Gorakhpur, Uttar Pradesh')
+  .openPopup();
+
+renderFAQs();
+</script>
+</body>
+</html>

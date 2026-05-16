@@ -1,0 +1,90 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f9f9f9;
+    color:#333;
+}
+@media (max-width: 768px){
+
+    .about-header{
+        padding:40px 15px;
+    }
+
+    .about-header h1{
+        font-size:24px;
+    }
+
+    .founder-section{
+        padding:40px 20px;
+    }
+
+    .founder-section h2{
+        font-size:22px;
+    }
+
+    .founder-section p{
+        font-size:16px;
+    }
+
+    .website-info{
+        padding:40px 20px;
+    }
+
+    .website-info h2{
+        font-size:22px;
+    }
+
+    .website-info p{
+        font-size:16px;
+    }
+
+}
+
+/* Header */
+.about-header{
+    text-align:center;
+    padding:60px 20px;
+    background:#ff5a00;
+    color:white;
+}
+
+.about-header p{
+    margin-top:10px;
+}
+
+/* Founder Section */
+.founder-section{
+    padding:60px 15%;
+    background:white;
+}
+
+.founder-section h2{
+    margin-bottom:20px;
+    color:#ff5a00;
+}
+
+.founder-section p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* Website Info */
+.website-info{
+    padding:60px 15%;
+}
+
+.website-info h2{
+    margin-bottom:20px;
+    color:#ff5a00;
+}
+
+.website-info p{
+    margin-bottom:20px;
+    font-size:17px;
+    line-height:1.6;
+}

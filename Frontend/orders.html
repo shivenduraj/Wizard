@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – Wizard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{background:#f8f9fa}
+    :root{--primary:#ff5a00;--dark:#0d0d0d;--border:#e8e8e8;--success:#00b894}
+    nav{background:white;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
+    .nav-logo{font-size:22px;font-weight:900;color:var(--primary);text-decoration:none}
+    .container{max-width:900px;margin:0 auto;padding:40px 20px}
+    h1{font-size:28px;font-weight:800;margin-bottom:28px;color:var(--dark)}
+    .order-card{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);margin-bottom:20px;overflow:hidden}
+    .order-header{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+    .order-id{font-size:15px;font-weight:800;color:var(--primary)}
+    .order-date{font-size:13px;color:#888}
+    .status-pill{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700}
+    .s-ordered{background:#e8f4fd;color:#0984e3}
+    .s-packed{background:#fff3cd;color:#e17055}
+    .s-shipped{background:#ede7f6;color:#6c63ff}
+    .s-out_for_delivery{background:#fff3cd;color:#ff5a00}
+    .s-delivered{background:#d4edda;color:#00b894}
+    .s-cancelled{background:#ffe0e0;color:#d63031}
+    .order-body{padding:20px 24px;display:flex;align-items:center;gap:16px}
+    .order-body img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#f4f4f4}
+    .order-info{flex:1}
+    .order-info h3{font-size:15px;font-weight:700;margin-bottom:4px}
+    .order-info p{font-size:13px;color:#888}
+    .order-total{font-size:20px;font-weight:800;color:var(--primary)}
+    .order-actions{padding:14px 24px;background:#fafafa;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:none}
+    .btn-primary{background:var(--primary);color:white}
+    .btn-primary:hover{background:#e64a00}
+    .btn-outline{background:white;color:var(--primary);border:2px solid var(--primary)}
+    .btn-outline:hover{background:rgba(255,90,0,0.06)}
+    .btn-danger{background:white;color:#d63031;border:2px solid #d63031}
+    .btn-danger:hover{background:#fff5f5}
+    .empty{text-align:center;padding:80px 40px;background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+    .loading{text-align:center;padding:60px;background:white;border-radius:16px}
+    @media(max-width:600px){nav{padding:12px 20px}.order-body{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">🧙 Wizard</a>
+  <a href="index.html" style="color:#666;font-size:14px;font-weight:600;text-decoration:none"><i class="fas fa-home"></i> Home</a>
+</nav>
+<div class="container">
+  <h1>📦 My Orders</h1>
+  <div id="orders-content">
+    <div class="loading"><div style="font-size:40px">⏳</div><p>Loading orders...</p></div>
+  </div>
+</div>
+<script>
+const API = 'http://localhost:5000/api';
+const STATUS = {ordered:'ordered',packed:'packed',shipped:'shipped',out_for_delivery:'out_for_delivery',delivered:'delivered',cancelled:'cancelled'};
+const STATUS_LABELS = {ordered:'✅ Ordered',packed:'📦 Packed',shipped:'🚚 Shipped',out_for_delivery:'🏍️ Out for Delivery',delivered:'✅ Delivered',cancelled:'❌ Cancelled'};
+async function loadOrders() {
+  try {
+    const res = await fetch(`${API}/orders/history`, {credentials:'include'});
+    const data = await res.json();
+    if (res.status === 401) { showLoginPrompt(); return; }
+    if (data.success && data.orders.length > 0) {
+      renderOrders(data.orders);
+    } else {
+      document.getElementById('orders-content').innerHTML = `
+        <div class="empty">
+          <div style="font-size:72px;margin-bottom:16px">📦</div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:8px">No orders yet!</h2>
+          <p style="color:#888;margin-bottom:24px">Start shopping to see your orders here.</p>
+          <a href="shop.html" style="display:inline-block;padding:12px 28px;background:var(--primary);color:white;border-radius:50px;font-weight:700;text-decoration:none">Shop Now</a>
+        </div>`;
+    }
+  } catch(e) {
+    showLoginPrompt();
+  }
+}
+function showLoginPrompt() {
+  document.getElementById('orders-content').innerHTML = `
+    <div class="empty">
+      <div style="font-size:72px;margin-bottom:16px">🔐</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:8px">Please Login</h2>
+      <p style="color:#888;margin-bottom:24px">Login to view your order history.</p>
+      <a href="login.html" style="display:inline-block;padding:12px 28px;background:var(--primary);color:white;border-radius:50px;font-weight:700;text-decoration:none">Login Now</a>
+    </div>`;
+}
+function renderOrders(orders) {
+  document.getElementById('orders-content').innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-header">
+        <div>
+          <div class="order-id">${o.order_id}</div>
+          <div class="order-date">Placed on ${(o.created_at||'').split(' ')[0]} · ${o.item_count||1} item(s)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="status-pill s-${o.order_status}">${STATUS_LABELS[o.order_status]||o.order_status}</span>
+          <div class="order-total">₹${Number(o.total_amount).toLocaleString('en-IN')}</div>
+        </div>
+      </div>
+      <div class="order-body">
+        <img src="images/men.jpeg" alt="Product">
+        <div class="order-info">
+          <h3>${o.item_count||1} Item(s) in this order</h3>
+          <p>Payment: ${(o.payment_method||'cod').toUpperCase()} · ${o.city||''} ${o.state||''}</p>
+          ${o.estimated_delivery ? `<p>Est. Delivery: ${o.estimated_delivery}</p>` : ''}
+        </div>
+      </div>
+      <div class="order-actions">
+        <a href="track.html?order=${o.order_id}" class="btn btn-primary"><i class="fas fa-map-marker-alt"></i> Track Order</a>
+        ${o.order_status === 'delivered' ? `<button class="btn btn-outline" onclick="alert('Return request submitted!')"><i class="fas fa-undo"></i> Return/Exchange</button>` : ''}
+        ${['ordered','packed'].includes(o.order_status) ? `<button class="btn btn-danger" onclick="cancelOrder('${o.order_id}')"><i class="fas fa-times"></i> Cancel</button>` : ''}
+        <button class="btn btn-outline" onclick="alert('Invoice download coming soon!')"><i class="fas fa-download"></i> Invoice</button>
+      </div>
+    </div>`).join('');
+}
+async function cancelOrder(orderId) {
+  if (!confirm('Are you sure you want to cancel this order?')) return;
+  try {
+    const res = await fetch(`${API}/orders/cancel/${orderId}`, {method:'POST',credentials:'include'});
+    const data = await res.json();
+    alert(data.message);
+    if (data.success) loadOrders();
+  } catch(e) { alert('Cancel request sent!'); loadOrders(); }
+}
+loadOrders();
+</script>
+</body>
+</html>
