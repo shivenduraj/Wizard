@@ -16,11 +16,127 @@
 </head>
 <body>
 
+<!-- ===================== TOAST NOTIFICATIONS ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <img src="images/svlogo.png" alt="Wizard Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="logo-text" style="display:none">Wizard</span>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-link">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </a>
+        <a href="login.html" class="nav-link" id="auth-link">
+            <i class="fas fa-user-circle"></i>
+            <span id="auth-label">Login</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="about.html" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span>About</span>
+        </a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
 <!-- Header -->
 <header class="shop-header">
     <h1>Shop Our Products</h1>
     <p>Find the best products at affordable prices</p>
 </header>
+
+<!-- ===================== CATEGORIES SECTION ===================== -->
+<section class="categories" id="categories">
+    <div class="section-header">
+        <h2>Shop by Category</h2>
+        <p>Explore our wide range of premium collections</p>
+    </div>
+
+    <div class="categories-grid">
+        <a href="men.html" class="category-card" data-aos="fade-up" data-delay="0">
+            <div class="cat-img-wrap">
+                <img src="images/men.jpeg" alt="Men's Collection">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-male"></i> Men</h3>
+            <p>Shirts, T-Shirts, Shoes & More</p>
+        </a>
+
+        <a href="women.html" class="category-card" data-aos="fade-up" data-delay="100">
+            <div class="cat-img-wrap">
+                <img src="images/women.jpeg" alt="Women's Collection">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-female"></i> Women</h3>
+            <p>Sarees, Dresses, Jewellery & More</p>
+        </a>
+
+        <a href="electronics.html" class="category-card" data-aos="fade-up" data-delay="200">
+            <div class="cat-img-wrap">
+                <img src="images/electronics.jpeg" alt="Electronics">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-laptop"></i> Electronics</h3>
+            <p>Mobiles, Laptops, Gadgets & More</p>
+        </a>
+
+        <a href="shoes.html" class="category-card" data-aos="fade-up" data-delay="300">
+            <div class="cat-img-wrap">
+                <img src="images/running shoes.jpeg" alt="Shoes">
+                <div class="cat-overlay">
+                    <span>Explore →</span>
+                </div>
+            </div>
+            <h3><i class="fas fa-shoe-prints"></i> Shoes</h3>
+            <p>Sports, Casual, Formal & More</p>
+        </a>
+    </div>
+</section>
 
 <!-- Products Section -->
 <section class="products">
@@ -96,8 +212,9 @@
     </div>
 
 </section>
+
 <!-- Footer Section -->
-<footer class="footer" style="background:#0d0d0d;color:rgba(255,255,255,0.7);padding:40px 60px 20px">
+<!-- <footer class="footer" style="background:#0d0d0d;color:rgba(255,255,255,0.7);padding:40px 60px 20px">
     <div class="footer-container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;margin:0 auto">
         <div>
             <h3 style="color:white;margin-bottom:12px">Wizard</h3>
@@ -129,6 +246,117 @@
     <div style="border-top:1px solid rgba(255,255,255,0.1);margin-top:24px;padding-top:16px;text-align:center;font-size:13px">
         <p>&copy; 2025 Wizard E-Commerce. All Rights Reserved.</p>
     </div>
+</footer> -->
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Wizard</h3>
+            <p>India's AI-powered e-commerce platform offering the latest in fashion, electronics, and lifestyle products.</p>
+            <p><i class="fas fa-phone"></i> +91 7348016634</p>
+            <p><i class="fas fa-envelope"></i> support@wizardstore.in</p>
+            <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan, India</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Shop</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">All Products</a></p>
+            <p><a href="men.html">Men's Collection</a></p>
+            <p><a href="women.html">Women's Collection</a></p>
+            <p><a href="electronics.html">Electronics</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Help</h3>
+            <p><a href="track.html">Track Order</a></p>
+            <p><a href="contact.html">Contact Support</a></p>
+            <p><a href="#">Shipping & Returns</a></p>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms & Conditions</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Stay Updated</h3>
+            <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+            <div class="newsletter-bar">
+                <input type="email" placeholder="Your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Wizard E-Commerce. All Rights Reserved by Shivendu and Vishesh.</p>
+        <div class="payment-methods">
+            <span>💳 UPI</span>
+            <span>💰 COD</span>
+            <span>🏦 NetBanking</span>
+            <span>💳 Cards</span>
+        </div>
+    </div>
 </footer>
+
+<!-- ===================== AI CHATBOT ===================== -->
+<div class="ai-bubble" onclick="toggleChat()" id="ai-bubble" title="Chat with AI Assistant">
+    <div class="ai-icon-glow"></div>
+    <div class="ai-icon">🤖</div>
+    <span>Ask Wizzy</span>
+    <div class="chat-dot"></div>
+</div>
+
+<div class="ai-chatbox" id="chatbox">
+    <div class="ai-header">
+        <div class="ai-header-info">
+            <div class="ai-avatar">🤖</div>
+            <div>
+                <strong>Wizzy AI</strong>
+                <small>Always here to help</small>
+            </div>
+        </div>
+        <div class="ai-header-actions">
+            <button onclick="clearChat()" title="Clear chat"><i class="fas fa-trash"></i></button>
+            <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <div class="ai-body" id="chat-messages">
+        <div class="bot-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-content">
+                👋 Hey there! I'm <strong>Wizzy</strong> — your personal style advisor & shopping bestie! 🛍️✨<br><br>
+                I can help you with:<br>
+                • 🔥 Product recommendations & deals<br>
+                • 👕 Style & outfit advice<br>
+                • 📏 Size & fit guidance<br>
+                • 📦 Order tracking<br>
+                • 🔄 Returns & refunds<br>
+                • 💳 Payment info<br><br>
+                What's on your mind? 😊
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-suggestions">
+        <button onclick="sendQuickMsg('Where is my order?')">📦 Track Order</button>
+        <button onclick="sendQuickMsg('Suggest shoes under ₹2000')">👟 Shoe Suggestions</button>
+        <button onclick="sendQuickMsg('What is the return policy?')">🔄 Returns</button>
+    </div>
+
+    <div class="ai-footer">
+        <input type="text" id="chat-input" placeholder="Type your message..." 
+               onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()" id="send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="wizard-main.js"></script>
 </body>
 </html>

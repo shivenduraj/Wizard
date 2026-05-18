@@ -4,101 +4,226 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shopping Cart – Wizard</title>
+  <meta name="description" content="Review your shopping cart and proceed to checkout on Wizard E-Commerce.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wizard-enhanced.css">
   <style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-    body{background:#f8f9fa;color:#2d2d2d}
-    :root{--primary:#ff5a00;--dark:#0d0d0d;--border:#e8e8e8}
-    nav{background:white;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;
-      box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
-    .nav-logo{font-size:24px;font-weight:900;color:var(--primary);text-decoration:none}
-    .nav-back{text-decoration:none;color:#666;display:flex;align-items:center;gap:6px;
-      font-size:14px;font-weight:600;transition:0.2s}
-    .nav-back:hover{color:var(--primary)}
-    .container{max-width:1200px;margin:0 auto;padding:40px 20px}
-    h1{font-size:32px;font-weight:800;margin-bottom:32px;color:var(--dark)}
-    .cart-layout{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
-    /* CART ITEMS */
-    .cart-items{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden}
-    .cart-item{display:grid;grid-template-columns:100px 1fr auto;gap:16px;padding:20px;
-      border-bottom:1px solid var(--border);align-items:center;transition:0.3s}
-    .cart-item:last-child{border-bottom:none}
-    .cart-item:hover{background:#fff9f7}
-    .cart-item img{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#f4f4f4}
-    .item-info h3{font-size:16px;font-weight:700;margin-bottom:6px;color:var(--dark)}
-    .item-info .cat{font-size:12px;color:#888;text-transform:capitalize;margin-bottom:8px}
-    .item-price{font-size:20px;font-weight:800;color:var(--primary)}
-    .qty-control{display:flex;align-items:center;gap:12px;margin-top:12px}
-    .qty-btn{width:32px;height:32px;border:2px solid var(--border);background:white;
-      border-radius:8px;cursor:pointer;font-size:16px;font-weight:700;transition:0.2s;
-      display:flex;align-items:center;justify-content:center}
-    .qty-btn:hover{border-color:var(--primary);color:var(--primary)}
-    .qty-num{font-size:16px;font-weight:700;min-width:24px;text-align:center}
-    .remove-btn{background:none;border:none;color:#aaa;cursor:pointer;font-size:14px;
-      padding:8px;transition:0.2s;border-radius:8px}
-    .remove-btn:hover{color:#d63031;background:#fff5f5}
-    /* ORDER SUMMARY */
-    .order-summary{background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);
-      padding:28px;position:sticky;top:90px}
-    .order-summary h2{font-size:20px;font-weight:800;margin-bottom:24px;color:var(--dark)}
-    .summary-row{display:flex;justify-content:space-between;margin-bottom:14px;font-size:15px}
-    .summary-row.total{font-size:20px;font-weight:800;color:var(--dark);
-      border-top:2px solid var(--border);padding-top:16px;margin-top:8px}
-    .summary-row.save{color:#00b894;font-weight:600}
+    body{background:#f5f6fa;color:#2d2d2d}
+    :root{--primary:#e8532e;--dark:#0d0d0d;--border:#e8eaef;--bg-card:#fff;--success:#00b894;--radius:14px}
+
+    /* Cart Page Layout */
+    .cart-page{max-width:1240px;margin:0 auto;padding:32px 20px 60px}
+    .cart-page-title{font-size:28px;font-weight:800;color:var(--dark);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+    .cart-page-title i{color:var(--primary);font-size:26px}
+    .cart-layout{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+
+    /* Cart Item Card */
+    .cart-items-container{display:flex;flex-direction:column;gap:16px}
+    .cart-item-card{
+      background:var(--bg-card);border-radius:var(--radius);
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      display:flex;gap:20px;padding:20px;position:relative;
+      border:1px solid var(--border);transition:all 0.3s ease;
+      overflow:hidden;
+    }
+    .cart-item-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.1);border-color:rgba(232,83,46,0.2)}
+    .cart-item-card.removing{
+      animation:slideOutLeft 0.4s ease forwards;
+    }
+    @keyframes slideOutLeft{
+      to{opacity:0;transform:translateX(-60px);height:0;padding:0;margin:0;border:0}
+    }
+
+    /* Product Image */
+    .cart-item-img{
+      width:110px;height:110px;border-radius:12px;overflow:hidden;
+      flex-shrink:0;background:#f0f1f5;position:relative;
+    }
+    .cart-item-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s}
+    .cart-item-card:hover .cart-item-img img{transform:scale(1.05)}
+
+    /* Product Info */
+    .cart-item-details{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .cart-item-cat{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;margin-bottom:4px}
+    .cart-item-name{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:6px;line-height:1.3}
+    .cart-item-price{font-size:20px;font-weight:800;color:var(--primary);margin-bottom:10px}
+
+    /* Inline Qty Controls (Cart Page) */
+    .cart-qty-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .cart-qty-ctrl{
+      display:inline-flex;align-items:center;
+      border:2px solid var(--border);border-radius:10px;overflow:hidden;
+      transition:border-color 0.3s;
+    }
+    .cart-qty-ctrl:hover{border-color:var(--primary)}
+    .cart-qty-ctrl button{
+      width:36px;height:36px;border:none;background:transparent;
+      cursor:pointer;font-size:16px;font-weight:700;color:var(--dark);
+      display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+    }
+    .cart-qty-ctrl button:hover{background:var(--primary);color:#fff}
+    .cart-qty-ctrl button:active{transform:scale(0.9)}
+    .cart-qty-ctrl .cart-qty-num{
+      width:44px;text-align:center;font-size:15px;font-weight:800;
+      border-left:1px solid var(--border);border-right:1px solid var(--border);
+      padding:6px 0;user-select:none;
+    }
+    .cart-qty-ctrl .cart-qty-num.qty-bump{animation:qtyBump 0.3s ease}
+    @keyframes qtyBump{0%{transform:scale(1)}50%{transform:scale(1.25);color:var(--primary)}100%{transform:scale(1)}}
+
+    .cart-item-subtotal{font-size:13px;color:#777;margin-left:4px}
+    .cart-item-subtotal strong{color:var(--primary);font-weight:700}
+
+    /* Remove Button */
+    .cart-remove-btn{
+      position:absolute;top:16px;right:16px;
+      width:34px;height:34px;border-radius:50%;border:none;
+      background:#f8f8f8;color:#bbb;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      font-size:14px;transition:all 0.3s;
+    }
+    .cart-remove-btn:hover{background:#ffe8e5;color:#d63031;transform:scale(1.1)}
+
+    /* Order Summary */
+    .order-summary{
+      background:var(--bg-card);border-radius:var(--radius);
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);border:1px solid var(--border);
+      padding:28px;position:sticky;top:90px;
+    }
+    .order-summary h2{font-size:20px;font-weight:800;color:var(--dark);margin-bottom:20px}
+    .summary-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+    .free-delivery-bar{
+      background:linear-gradient(135deg,#e6fff3,#f0fff4);color:var(--success);
+      padding:12px 16px;border-radius:10px;font-size:13px;font-weight:600;
+      text-align:center;margin-bottom:16px;border:1px solid #b2f0dc;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+    }
+    .free-delivery-bar.not-free{background:#fff9f0;color:#e17055;border-color:#ffd9b7}
+
+    .summary-row{display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;color:#555}
+    .summary-row.total{
+      font-size:18px;font-weight:800;color:var(--dark);
+      border-top:2px solid var(--border);padding-top:16px;margin-top:4px;
+    }
+    .summary-row.total span:last-child{color:var(--primary)}
+    .summary-row.save{color:var(--success);font-weight:600}
+
     .coupon-box{display:flex;gap:10px;margin:20px 0}
-    .coupon-box input{flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:10px;
-      font-size:14px;outline:none;transition:0.2s}
+    .coupon-box input{
+      flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:10px;
+      font-size:14px;outline:none;transition:0.2s;font-family:inherit;
+    }
     .coupon-box input:focus{border-color:var(--primary)}
-    .coupon-box button{padding:10px 18px;background:var(--dark);color:white;border:none;
-      border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:0.2s}
+    .coupon-box button{
+      padding:10px 18px;background:var(--dark);color:white;border:none;
+      border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:0.2s;
+    }
     .coupon-box button:hover{background:var(--primary)}
-    .checkout-btn{width:100%;padding:16px;background:var(--primary);color:white;
+
+    .checkout-btn{
+      width:100%;padding:16px;background:var(--primary);color:white;
       border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;
-      transition:0.3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
-    .checkout-btn:hover{background:#e64a00;transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,90,0,0.35)}
-    .continue-btn{width:100%;padding:13px;background:white;color:var(--primary);
+      transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;
+    }
+    .checkout-btn:hover{background:#c9431f;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,83,46,0.35)}
+    .continue-btn{
+      width:100%;padding:13px;background:white;color:var(--primary);
       border:2px solid var(--primary);border-radius:12px;font-size:15px;font-weight:600;
-      cursor:pointer;transition:0.2s;margin-top:10px;text-align:center;text-decoration:none;display:block}
-    .continue-btn:hover{background:rgba(255,90,0,0.05)}
-    .empty-cart{text-align:center;padding:80px 40px;background:white;
-      border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+      cursor:pointer;transition:0.2s;margin-top:10px;text-align:center;text-decoration:none;display:block;
+    }
+    .continue-btn:hover{background:rgba(232,83,46,0.05)}
+    .secure-note{text-align:center;margin-top:16px;font-size:12px;color:#aaa}
+
+    /* Empty Cart */
+    .empty-cart{text-align:center;padding:80px 40px;background:white;border-radius:var(--radius);box-shadow:0 2px 12px rgba(0,0,0,0.06)}
     .empty-cart .emoji{font-size:80px;margin-bottom:20px}
     .empty-cart h2{font-size:24px;font-weight:800;color:var(--dark);margin-bottom:8px}
     .empty-cart p{color:#888;margin-bottom:24px}
-    .shop-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;
+    .shop-btn{
+      display:inline-flex;align-items:center;gap:8px;padding:14px 32px;
       background:var(--primary);color:white;border-radius:50px;text-decoration:none;
-      font-weight:700;font-size:15px;transition:0.2s}
-    .shop-btn:hover{background:#e64a00;transform:translateY(-2px)}
+      font-weight:700;font-size:15px;transition:0.2s;
+    }
+    .shop-btn:hover{background:#c9431f;transform:translateY(-2px)}
+
+    /* Toast */
     .toast-container{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
-    .toast{background:white;padding:14px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.15);
-      display:flex;align-items:center;gap:10px;min-width:260px;animation:slide-in 0.3s ease}
-    @keyframes slide-in{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-    .free-ship{background:#f0fff4;color:#00b894;padding:12px;border-radius:10px;
-      font-size:13px;font-weight:600;text-align:center;margin-bottom:16px;border:1px solid #b2f0dc}
-    @media(max-width:768px){
+    .toast{
+      background:white;padding:14px 20px;border-radius:10px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.15);display:flex;align-items:center;gap:10px;
+      min-width:260px;animation:slideInR 0.3s ease;
+    }
+    @keyframes slideInR{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+    /* Responsive */
+    @media(max-width:900px){
       .cart-layout{grid-template-columns:1fr}
-      .cart-item{grid-template-columns:80px 1fr;gap:12px}
-      .cart-item .remove-btn{display:none}
-      nav{padding:12px 20px}
+      .order-summary{position:static}
+    }
+    @media(max-width:600px){
+      .cart-item-card{flex-direction:column;align-items:center;text-align:center;padding:16px}
+      .cart-item-img{width:140px;height:140px}
+      .cart-remove-btn{top:10px;right:10px}
+      .cart-qty-row{justify-content:center}
+      .cart-page{padding:20px 12px 40px}
     }
   </style>
 </head>
 <body>
-<div class="toast-container" id="toast-container"></div>
-<nav>
-  <a href="index.html" class="nav-logo">🧙 Wizard</a>
-  <a href="shop.html" class="nav-back"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <img src="images/svlogo.png" alt="Wizard Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="logo-text" style="display:none">Wizard</span>
+    </div>
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+    <div class="right">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="shop.html" class="nav-link"><i class="fas fa-store"></i><span>Shop</span></a>
+        <a href="login.html" class="nav-link" id="auth-link"><i class="fas fa-user-circle"></i><span id="auth-label">Login</span></a>
+        <a href="contact.html" class="nav-link"><i class="fas fa-headset"></i><span>Support</span></a>
+        <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="cart-badge" id="cart-badge" style="display:none">0</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
 </nav>
-<div class="container">
-  <h1>🛒 Shopping Cart</h1>
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
+<!-- ===================== CART CONTENT ===================== -->
+<div class="cart-page">
+  <h1 class="cart-page-title"><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
   <div id="cart-layout-content">
     <div style="text-align:center;padding:60px"><div style="font-size:48px">⏳</div><p>Loading cart...</p></div>
   </div>
 </div>
+
 <script>
-const API = 'http://localhost:5000/api';
+const API = '/api';
 let cartItems = [];
+
 function showToast(msg, type='success') {
   const icons = {success:'✅',error:'❌',info:'ℹ️'};
   const colors = {success:'#00b894',error:'#d63031',info:'#0984e3'};
@@ -107,37 +232,31 @@ function showToast(msg, type='success') {
   t.className = 'toast';
   t.style.borderLeft = `4px solid ${colors[type]}`;
   t.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
-  c.appendChild(t); setTimeout(() => t.remove(), 3200);
+  c.appendChild(t); setTimeout(() => { t.style.animation='slideOutRight 0.3s ease forwards'; setTimeout(()=>t.remove(),300); }, 3200);
 }
+
 async function loadCart() {
-  // Try API first
   try {
     const res = await fetch(`${API}/cart/`, { credentials: 'include' });
     const data = await res.json();
-    if (res.status === 401) {
-      // Not logged in - show local cart
-      loadLocalCart();
-      return;
-    }
-    if (data.success) {
-      cartItems = data.items;
-      renderCart(data.items, data.total, data.item_count);
-      return;
-    }
-  } catch (e) { /* fall through */ }
+    if (res.status === 401) { loadLocalCart(); return; }
+    if (data.success) { cartItems = data.items; renderCart(data.items, data.total, data.item_count); return; }
+  } catch (e) {}
   loadLocalCart();
 }
+
 function loadLocalCart() {
   const local = JSON.parse(localStorage.getItem('wizard_cart') || '[]');
   const items = local.map((i, idx) => ({
     id: idx + 1, product_id: i.id, name: i.name,
     price: i.price, quantity: i.qty, subtotal: i.price * i.qty,
-    image_url: '', category: 'product'
+    image_url: i.image || '', category: 'product'
   }));
   const total = items.reduce((s, i) => s + i.subtotal, 0);
   cartItems = items;
   renderCart(items, total, items.reduce((s, i) => s + i.quantity, 0));
 }
+
 function renderCart(items, total, count) {
   const el = document.getElementById('cart-layout-content');
   if (!items || items.length === 0) {
@@ -150,67 +269,78 @@ function renderCart(items, total, count) {
       </div>`;
     return;
   }
-  const savings = items.reduce((s, i) => s + (i.original_price ? (i.original_price - i.price) * i.quantity : 0), 0);
   const delivery = total >= 499 ? 0 : 49;
   const finalTotal = total + delivery;
   el.innerHTML = `
     <div class="cart-layout">
-      <div>
-        <div class="cart-items" id="cart-items-list">
-          ${items.map(item => renderCartItem(item)).join('')}
-        </div>
+      <div class="cart-items-container" id="cart-items-list">
+        ${items.map(item => renderCartItem(item)).join('')}
       </div>
-      <div class="order-summary">
+      <div class="order-summary" id="order-summary">
         <h2>Order Summary</h2>
-        ${delivery === 0 ? `<div class="free-ship">🎉 You qualify for FREE delivery!</div>` :
-          `<div class="free-ship" style="background:#fff9f0;color:#e17055;border-color:#ffd9b7">
-            Add ₹${(499 - total).toFixed(0)} more for FREE delivery!</div>`}
+        ${delivery === 0
+          ? `<div class="free-delivery-bar"><i class="fas fa-truck"></i> You qualify for FREE delivery!</div>`
+          : `<div class="free-delivery-bar not-free"><i class="fas fa-truck"></i> Add ₹${(499 - total).toFixed(0)} more for FREE delivery!</div>`}
         <div class="summary-row"><span>Items (${count})</span><span>₹${total.toLocaleString('en-IN')}</span></div>
-        ${savings > 0 ? `<div class="summary-row save"><span>💰 You save</span><span>-₹${savings.toLocaleString('en-IN')}</span></div>` : ''}
         <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? '<span style="color:#00b894;font-weight:700">FREE</span>' : '₹' + delivery}</span></div>
-        <div class="summary-row total"><span>Total</span><span style="color:var(--primary)">₹${finalTotal.toLocaleString('en-IN')}</span></div>
+        <hr class="summary-divider">
+        <div class="summary-row total"><span>Total</span><span>₹${finalTotal.toLocaleString('en-IN')}</span></div>
         <div class="coupon-box">
           <input type="text" id="coupon-input" placeholder="Coupon code (WIZARD10)">
           <button onclick="applyCoupon()">Apply</button>
         </div>
-        <button class="checkout-btn" onclick="goCheckout()">
-          <i class="fas fa-lock"></i> Proceed to Checkout
-        </button>
+        <button class="checkout-btn" onclick="goCheckout()"><i class="fas fa-lock"></i> Proceed to Checkout</button>
         <a href="shop.html" class="continue-btn">← Continue Shopping</a>
-        <div style="text-align:center;margin-top:16px;font-size:12px;color:#aaa">
-          <i class="fas fa-shield-alt"></i> Secure Checkout · <i class="fas fa-lock"></i> 256-bit SSL
-        </div>
+        <div class="secure-note"><i class="fas fa-shield-alt"></i> Secure Checkout · <i class="fas fa-lock"></i> 256-bit SSL</div>
       </div>
     </div>`;
 }
+
 function renderCartItem(item) {
+  // Resolve image - use stored image, API image_url, or fallback
+  let imgSrc = item.image_url || '';
+  if (!imgSrc) {
+    // Check localStorage for image
+    const local = JSON.parse(localStorage.getItem('wizard_cart') || '[]');
+    const localItem = local.find(i => i.id === item.product_id);
+    if (localItem && localItem.image) imgSrc = localItem.image;
+  }
+  if (!imgSrc) imgSrc = 'images/men.jpeg';
+
+  const subtotal = Number(item.price) * item.quantity;
   return `
-    <div class="cart-item" id="item-${item.id}">
-      <img src="${item.image_url || 'images/men.jpeg'}" alt="${item.name}" onerror="this.src='images/men.jpeg'">
-      <div class="item-info">
-        <div class="cat">${item.category}</div>
-        <h3>${item.name}</h3>
-        <div class="item-price">₹${Number(item.price).toLocaleString('en-IN')}</div>
-        <div class="qty-control">
-          <button class="qty-btn" onclick="updateQty(${item.id}, ${item.quantity - 1})">−</button>
-          <span class="qty-num">${item.quantity}</span>
-          <button class="qty-btn" onclick="updateQty(${item.id}, ${item.quantity + 1})">+</button>
-          <span style="margin-left:8px;font-size:13px;color:#888">
-            Subtotal: <strong style="color:var(--primary)">₹${Number(item.subtotal || item.price * item.quantity).toLocaleString('en-IN')}</strong>
-          </span>
+    <div class="cart-item-card" id="item-${item.id}">
+      <div class="cart-item-img">
+        <img src="${imgSrc}" alt="${item.name}" onerror="this.src='images/men.jpeg'" loading="lazy">
+      </div>
+      <div class="cart-item-details">
+        <div class="cart-item-cat">${item.category || 'Product'}</div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${Number(item.price).toLocaleString('en-IN')}</div>
+        <div class="cart-qty-row">
+          <div class="cart-qty-ctrl">
+            <button onclick="updateQty(${item.id}, ${item.quantity - 1})" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+            <span class="cart-qty-num" id="qty-${item.id}">${item.quantity}</span>
+            <button onclick="updateQty(${item.id}, ${item.quantity + 1})" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
+          </div>
+          <span class="cart-item-subtotal">Subtotal: <strong>₹${subtotal.toLocaleString('en-IN')}</strong></span>
         </div>
       </div>
-      <button class="remove-btn" onclick="removeItem(${item.id})" title="Remove">
-        <i class="fas fa-trash"></i>
+      <button class="cart-remove-btn" onclick="removeItem(${item.id})" title="Remove item" aria-label="Remove item">
+        <i class="fas fa-trash-alt"></i>
       </button>
     </div>`;
 }
+
 async function updateQty(cartId, newQty) {
   if (newQty <= 0) { removeItem(cartId); return; }
+  // Animate qty
+  const qtyEl = document.getElementById(`qty-${cartId}`);
+  if (qtyEl) { qtyEl.classList.add('qty-bump'); setTimeout(()=>qtyEl.classList.remove('qty-bump'),300); }
   try {
     await fetch(`${API}/cart/update`, {
-      method: 'PUT', credentials: 'include',
-      headers: {'Content-Type':'application/json'},
+      method:'PUT', credentials:'include',
+      headers:{'Content-Type':'application/json'},
       body: JSON.stringify({cart_id: cartId, quantity: newQty})
     });
   } catch(e) {
@@ -224,9 +354,14 @@ async function updateQty(cartId, newQty) {
   }
   loadCart();
 }
+
 async function removeItem(cartId) {
+  // Animate removal
+  const card = document.getElementById(`item-${cartId}`);
+  if (card) card.classList.add('removing');
+  await new Promise(r => setTimeout(r, 350));
   try {
-    await fetch(`${API}/cart/remove/${cartId}`, { method: 'DELETE', credentials: 'include' });
+    await fetch(`${API}/cart/remove/${cartId}`, { method:'DELETE', credentials:'include' });
   } catch(e) {
     const item = cartItems.find(i => i.id === cartId);
     if (item) {
@@ -238,16 +373,120 @@ async function removeItem(cartId) {
   showToast('Item removed from cart', 'info');
   loadCart();
 }
+
 function applyCoupon() {
   const code = document.getElementById('coupon-input')?.value.toUpperCase();
   if (code === 'WIZARD10') showToast('Coupon WIZARD10 applied! 10% off (Demo)', 'success');
   else showToast('Invalid coupon code', 'error');
 }
+
 function goCheckout() {
   if (cartItems.length === 0) { showToast('Your cart is empty!', 'error'); return; }
   window.location.href = 'checkout.html';
 }
+
 loadCart();
 </script>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Wizard</h3>
+            <p>India's AI-powered e-commerce platform offering the latest in fashion, electronics, and lifestyle products.</p>
+            <p><i class="fas fa-phone"></i> +91 7348016634</p>
+            <p><i class="fas fa-envelope"></i> support@wizardstore.in</p>
+            <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan, India</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Shop</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">All Products</a></p>
+            <p><a href="men.html">Men's Collection</a></p>
+            <p><a href="women.html">Women's Collection</a></p>
+            <p><a href="electronics.html">Electronics</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Help</h3>
+            <p><a href="track.html">Track Order</a></p>
+            <p><a href="contact.html">Contact Support</a></p>
+            <p><a href="#">Shipping & Returns</a></p>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms & Conditions</a></p>
+        </div>
+        <div class="footer-column">
+            <h3>Stay Updated</h3>
+            <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+            <div class="newsletter-bar">
+                <input type="email" placeholder="Your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Wizard E-Commerce. All Rights Reserved by Shivendu and Vishesh.</p>
+        <div class="payment-methods">
+            <span>💳 UPI</span>
+            <span>💰 COD</span>
+            <span>🏦 NetBanking</span>
+            <span>💳 Cards</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ===================== AI CHATBOT ===================== -->
+<div class="ai-bubble" onclick="toggleChat()" id="ai-bubble" title="Chat with AI Assistant">
+    <div class="ai-icon-glow"></div>
+    <div class="ai-icon">🤖</div>
+    <span>Ask Wizzy</span>
+    <div class="chat-dot"></div>
+</div>
+<div class="ai-chatbox" id="chatbox">
+    <div class="ai-header">
+        <div class="ai-header-info">
+            <div class="ai-avatar">🤖</div>
+            <div><strong>Wizzy AI</strong><small>Always here to help</small></div>
+        </div>
+        <div class="ai-header-actions">
+            <button onclick="clearChat()" title="Clear chat"><i class="fas fa-trash"></i></button>
+            <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+    <div class="ai-body" id="chat-messages">
+        <div class="bot-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-content">
+                👋 Hey there! I'm <strong>Wizzy</strong> — your personal style advisor & shopping bestie! 🛍️✨<br><br>
+                I can help you with:<br>
+                • 🔥 Product recommendations & deals<br>
+                • 👕 Style & outfit advice<br>
+                • 📏 Size & fit guidance<br>
+                • 📦 Order tracking<br>
+                • 🔄 Returns & refunds<br>
+                • 💳 Payment info<br><br>
+                What's on your mind? 😊
+            </div>
+        </div>
+    </div>
+    <div class="ai-suggestions">
+        <button onclick="sendQuickMsg('Where is my order?')">📦 Track Order</button>
+        <button onclick="sendQuickMsg('Suggest shoes under ₹2000')">👟 Shoe Suggestions</button>
+        <button onclick="sendQuickMsg('What is the return policy?')">🔄 Returns</button>
+    </div>
+    <div class="ai-footer">
+        <input type="text" id="chat-input" placeholder="Type your message..."
+               onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()" id="send-btn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="wizard-main.js"></script>
 </body>
 </html>

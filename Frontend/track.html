@@ -9,6 +9,11 @@
   <!-- Leaflet.js FREE Map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="wizard-enhanced.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
     body{background:#f8f9fa;color:#2d2d2d}
@@ -88,12 +93,78 @@
   </style>
 </head>
 <body>
-<nav>
+
+
+
+<!-- ===================== TOAST NOTIFICATIONS ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <img src="images/svlogo.png" alt="Wizard Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="logo-text" style="display:none">Wizard</span>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-link">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </a>
+        <a href="login.html" class="nav-link" id="auth-link">
+            <i class="fas fa-user-circle"></i>
+            <span id="auth-label">Login</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="about.html" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span>About</span>
+        </a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
+
+<!-- <nav>
   <a href="index.html" class="nav-logo">🧙 Wizard</a>
   <a href="orders.html" style="color:#666;font-size:14px;font-weight:600;text-decoration:none">
     <i class="fas fa-list"></i> My Orders
   </a>
-</nav>
+</nav> -->
 <div class="container">
   <h1>🗺️ Track Your Order</h1>
   <div class="track-search">

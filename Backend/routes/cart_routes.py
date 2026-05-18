@@ -163,6 +163,46 @@ def clear_cart():
     
     execute_query('DELETE FROM cart WHERE user_id = %s', (session['user_id'],))
     return jsonify({'success': True, 'message': 'Cart cleared', 'item_count': 0, 'total': 0})
+@cart_bp.route('/update_by_product', methods=['PUT'])
+def update_cart_by_product():
+    """Update cart quantity by product_id (used by inline qty controls)."""
+    if 'user_id' not in session:
+        return jsonify({'success': False, 'message': 'Not authenticated'}), 401
+    
+    data = request.get_json()
+    product_id = data.get('product_id')
+    quantity = int(data.get('quantity', 1))
+    
+    if quantity <= 0:
+        execute_query(
+            'DELETE FROM cart WHERE user_id = %s AND product_id = %s',
+            (session['user_id'], product_id)
+        )
+        message = 'Item removed from cart'
+    else:
+        existing = execute_query(
+            'SELECT id FROM cart WHERE user_id = %s AND product_id = %s',
+            (session['user_id'], product_id), fetch_one=True
+        )
+        if existing:
+            execute_query(
+                'UPDATE cart SET quantity = %s WHERE user_id = %s AND product_id = %s',
+                (quantity, session['user_id'], product_id)
+            )
+        else:
+            execute_query(
+                'INSERT INTO cart (user_id, product_id, quantity) VALUES (%s, %s, %s)',
+                (session['user_id'], product_id, quantity)
+            )
+        message = 'Cart updated'
+    
+    cart_info = get_cart_total(session['user_id'])
+    return jsonify({
+        'success': True,
+        'message': message,
+        'item_count': cart_info['item_count'],
+        'total': cart_info['total']
+    })
 @cart_bp.route('/count', methods=['GET'])
 def get_cart_count():
     """Get cart item count (for navbar badge)."""

@@ -128,6 +128,8 @@ body {
     object-fit: cover;
     z-index: -1;
 }
+
+
 .hero-text h1 {
     font-size: 48px;
     margin: 0;
@@ -141,6 +143,7 @@ body {
 
 .hero-text span {
     color: var(--accent, #e8532e);
+    color: rgb(255, 255, 255);
 }
 
 .hero-text p {

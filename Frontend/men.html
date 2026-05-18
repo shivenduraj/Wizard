@@ -16,11 +16,72 @@
 
      <!-- Navbar -->
     
+
+
 <!-- ===================== TOAST NOTIFICATIONS ===================== -->
 <div id="toast-container" class="toast-container"></div>
 
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <img src="images/svlogo.png" alt="Wizard Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="logo-text" style="display:none">Wizard</span>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-link">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </a>
+        <a href="login.html" class="nav-link" id="auth-link">
+            <i class="fas fa-user-circle"></i>
+            <span id="auth-label">Login</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
+
+<!-- ===================== TOAST NOTIFICATIONS ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<!-- <nav class="navbar" id="navbar">
     <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
         <span class="logo-text">🧙 Wizard</span>
     </div>
@@ -55,10 +116,10 @@
             <span></span><span></span><span></span>
         </button>
     </div>
-</nav>
+</nav> -->
 
 <!-- Mobile Menu -->
-<div class="mobile-menu" id="mobile-menu">
+<!-- <div class="mobile-menu" id="mobile-menu">
     <a href="index.html"><i class="fas fa-home"></i> Home</a>
     <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
     <a href="men.html"><i class="fas fa-male"></i> Men</a>
@@ -67,7 +128,7 @@
     <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
     <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
     <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
-</div>
+</div> -->
 
 
 
@@ -142,7 +203,7 @@
             <img src="mens/Tshirtsmen/1c0572eac7bfe5f6bdde5401f05d1719.jpg">
             <h3>Casual T-Shirt</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4155, `Casual T-Shirt`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4155, `Casual T-Shirt`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         
 
@@ -151,7 +212,7 @@
             <img src="mens/Tshirtsmen/4e899d9c8a0e43658af2ff8af4077284.jpg">
             <h3>Rosewood pattern T-Shirts</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7030, `Rosewood pattern T-Shirts`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7030, `Rosewood pattern T-Shirts`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
             
         </div>
 
@@ -159,7 +220,7 @@
             <img src="mens/Walletsmen/Wallet1.jpg">
             <h3>Angara Fashion Wallet</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8520, `Angara Fashion Wallet`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8520, `Angara Fashion Wallet`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
 
         <div class="product-card">
@@ -167,40 +228,40 @@
             <img src="mens/Watchesmen/Watch1.jpg">
             <h3>Quartz Golden Watch</h3>
             <p class="price">₹11'999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6522, `Quartz Golden Watch`, 11999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6522, `Quartz Golden Watch`, 11999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">35% OFF</span>
             <img src="mens/Sunglassesmen/23a5c281f850ef6898058aaf98646954.jpg">
             <h3>Riding Masks</h3>
             <p class="price">₹199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4722, `Riding Masks`, 199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4722, `Riding Masks`, 199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">NEW</span>
             <img src="mens/Sunglassesmen/49c8301193e2199153682220f66f6608.jpg">
             <h3>Coach Premium Shades</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3602, `Coach Premium Shades`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3602, `Coach Premium Shades`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
           <div class="product-card">
             <img src="mens/Beltmen/1c2267b8f40026cf7d72e9686ab65aef.jpg">
             <h3>Angara Fashion Blue belt</h3>
             <p class="price">₹1349</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8055, `Angara Fashion Blue belt`, 1349)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8055, `Angara Fashion Blue belt`, 1349, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">Flash Deal</span>
             <img src="mens/Braceletsmen/0f351d693f651f2c45c85a032e334c70.jpg">
             <h3>Bracelet for Men</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9028, `Bracelet for Men`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9028, `Bracelet for Men`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
           <div class="product-card">
             <img src="mens/Capmen/1c017cbf476606f21af26a2da641aeb4.jpg">
             <h3>Movito Skyblue White Cap</h3>
             <p class="price">₹399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1446, `Movito Skyblue White Cap`, 399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1446, `Movito Skyblue White Cap`, 399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
 
         <div class="product-card">
@@ -208,82 +269,82 @@
     <img src="mens/Shoesmen/c35dd4950ceebf6c1fb13682528b3b81.jpg">
     <h3>Leather Brown Boots</h3>
             <p class="price">₹2999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7404, `Leather Brown Boots`, 2999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7404, `Leather Brown Boots`, 2999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
           <div class="product-card">
             <img src="mens/Tshirtsmen/4ec664e69d296a9d2df46979e0a45a01.jpg">
             <h3>Angara Fashion Tshirt</h3>
             <p class="price">₹1449</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1053, `Angara Fashion Tshirt`, 1449)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1053, `Angara Fashion Tshirt`, 1449, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">49% OFF</span>
             <img src="mens/Tshirtsmen/5d42f6ef46381fe9d7006701ef8e1bb4.jpg">
             <h3>White Anime Tshirt for Mens</h3>
             <p class="price">₹959</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(774, `White Anime Tshirt for Mens`, 959)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(774, `White Anime Tshirt for Mens`, 959, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">10% OFF</span>
             <img src="mens/Shirtsmen/1c6d31acc061593d9ccc8b960bc96f9a.jpg">
             <h3>White & Black Printed Shirt</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1502, `White & Black Printed Shirt`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1502, `White & Black Printed Shirt`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">15% OFF</span>
             <img src="mens/Beltmen/2fee7baccd91b08c6b562f7580a24e1c.jpg">
             <h3>Gucci strong Belt</h3>
             <p class="price">₹749</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5477, `Gucci strong Belt`, 749)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5477, `Gucci strong Belt`, 749, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">25% OFF</span>
             <img src="mens/Beltmen/23f7237172c353df62fc97bef4741f7a.jpg">
             <h3>Hermes Modern Belt for Men</h3>
             <p class="price">₹1269</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7222, `Hermes Modern Belt for Men`, 1269)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7222, `Hermes Modern Belt for Men`, 1269, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">HOT DEAL</span>
             <img src="mens/Beltmen/27e3a174e49da07d74f21032b7813487.jpg">
             <h3>Allen Solly New Collection</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9803, `Allen Solly New Collection`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9803, `Allen Solly New Collection`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <img src="mens/Beltmen/248f0afe48055697a7e4e84aad13ed3b.jpg">
             <h3>Wildhorn Men's Genuine Belt</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2891, `Wildhorn Men's Genuine Belt`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2891, `Wildhorn Men's Genuine Belt`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">22% OFF</span>
             <img src="mens/Beltmen/4311cd585be5bc07d39048a9acc2f32b.jpg">
             <h3>Bata Autolock Belt</h3>
             <p class="price">₹849</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(224, `Bata Autolock Belt`, 849)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(224, `Bata Autolock Belt`, 849, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <img src="mens/Beltmen/8058d89fe6269c60b3e1216a9d5fdaf4.jpg">
             <h3>Bata Fully Flexible</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5553, `Bata Fully Flexible`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5553, `Bata Fully Flexible`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
         <div class="product-card">
             <span class="badge">HOT</span>
             <img src="mens/Beltmen/a3cc7543c22b25a8b2a47336ab2713b1.jpg">
             <h3>Gucci Golden & Black Printed Belt</h3>
             <p class="price">₹2299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4062, `Gucci Golden & Black Printed Belt`, 2299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4062, `Gucci Golden & Black Printed Belt`, 2299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
         </div>
        <div class="product-card">
     <span class="badge">15% OFF</span>
     <img src="mens/Braceletsmen/e921d19031045fbc550761b1abdf4f0c.jpg">
     <h3>Classic Leather Bracelet</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1428, `Classic Leather Bracelet`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1428, `Classic Leather Bracelet`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -291,7 +352,7 @@
     <img src="mens/Braceletsmen/962ac8ebb6a09a01e176ab597d8b53f6.jpg">
     <h3>Black Beaded Bracelet</h3>
             <p class="price">₹599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(959, `Black Beaded Bracelet`, 599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(959, `Black Beaded Bracelet`, 599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -299,7 +360,7 @@
     <img src="mens/Braceletsmen/99a069c34b748a1903feee775c7f1fd7.jpg">
     <h3>Silver Chain Bracelet</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6161, `Silver Chain Bracelet`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6161, `Silver Chain Bracelet`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 
@@ -307,14 +368,14 @@
     <img src="mens/Sunglassesmen/619490ffcfdd6bbc7fc82b99ce56fd30.jpg">
     <h3>Retro Style Shades</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1196, `Retro Style Shades`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1196, `Retro Style Shades`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Braceletsmen/69b91b39b33cb2ec7280ee7f9bca2094.jpg">
     <h3>Minimal Steel Bracelet</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7058, `Minimal Steel Bracelet`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7058, `Minimal Steel Bracelet`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -322,7 +383,7 @@
     <img src="mens/Braceletsmen/c6bb6286a7656823d52ce65b98c1a7fa.jpg">
     <h3>Rope Style Bracelet</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6616, `Rope Style Bracelet`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6616, `Rope Style Bracelet`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -330,14 +391,14 @@
     <img src="mens/Braceletsmen/28fbaf492a6691635fdc80dba7da9c67.jpg">
     <h3>Gold Plated Bracelet</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4960, `Gold Plated Bracelet`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4960, `Gold Plated Bracelet`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Braceletsmen/9f6935096c737d18103f8b9eb75b9f41.jpg">
     <h3>Magnetic Therapy Bracelet</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5902, `Magnetic Therapy Bracelet`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5902, `Magnetic Therapy Bracelet`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 
@@ -345,7 +406,7 @@
     <img src="mens/Braceletsmen/7a8954f560c7bdf4ff901e5ae562c53e.jpg">
     <h3>Adjustable Knot Bracelet</h3>
             <p class="price">₹499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7550, `Adjustable Knot Bracelet`, 499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7550, `Adjustable Knot Bracelet`, 499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -353,14 +414,14 @@
     <img src="mens/Braceletsmen/02a1563cf37d8da74a6aae365514f955.jpg">
     <h3>Luxury Designer Bracelet</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4580, `Luxury Designer Bracelet`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4580, `Luxury Designer Bracelet`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">NEW</span>
     <img src="mens/Capmen/051733c7673f4e5b8665491bf6a5c63f.jpg">
     <h3>Classic Black Cap</h3>
             <p class="price">₹499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7017, `Classic Black Cap`, 499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7017, `Classic Black Cap`, 499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -368,14 +429,14 @@
     <img src="mens/Capmen/3212b69f28bc1a30c8206dc6bce3e213.jpg">
     <h3>Sports Running Cap</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(853, `Sports Running Cap`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(853, `Sports Running Cap`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Capmen/2471b3d6933256c2a62e3ea1072aef8e.jpg">
     <h3>Denim Blue Cap</h3>
             <p class="price">₹599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2929, `Denim Blue Cap`, 599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2929, `Denim Blue Cap`, 599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -383,14 +444,14 @@
     <img src="mens/Capmen/1839d70808f1e94ac60d14d947e27c92.jpg">
     <h3>Snapback Street Cap</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4249, `Snapback Street Cap`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4249, `Snapback Street Cap`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Capmen/315db4be56033e7f30f2ddd3edde0a9f.jpg">
     <h3>Army Print Cap</h3>
             <p class="price">₹749</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9767, `Army Print Cap`, 749)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9767, `Army Print Cap`, 749, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -398,14 +459,14 @@
     <img src="mens/Capmen/76fc5a0bfe6a6d7110190bfca09435f4.jpg">
     <h3>Red Casual Cap</h3>
             <p class="price">₹549</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7911, `Red Casual Cap`, 549)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7911, `Red Casual Cap`, 549, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Capmen/47a2e72b14a4a21b54d7c4eb240d9868.jpg">
     <h3>Grey Cotton Cap</h3>
             <p class="price">₹479</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2885, `Grey Cotton Cap`, 479)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2885, `Grey Cotton Cap`, 479, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -413,14 +474,14 @@
     <img src="mens/Capmen/18c162dc560db8b21a890f133dbb4316.jpg">
     <h3>Luxury Logo Cap</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1968, `Luxury Logo Cap`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1968, `Luxury Logo Cap`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Capmen/9d0eab0db7131a46ffe0321979abc006.jpg">
     <h3>Mesh Back Trucker Cap</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3982, `Mesh Back Trucker Cap`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3982, `Mesh Back Trucker Cap`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -428,14 +489,14 @@
     <img src="mens/Capmen/8b23cb2ff4c7f966f1601e6f908f5a37.jpg">
     <h3>Urban Style Cap</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6473, `Urban Style Cap`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6473, `Urban Style Cap`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Capmen/3f186d61ad66d41546849670804ec301.jpg">
     <h3>Minimal White Cap</h3>
             <p class="price">₹529</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3320, `Minimal White Cap`, 529)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3320, `Minimal White Cap`, 529, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -443,14 +504,14 @@
     <img src="mens/Capmen/3c77a2f2cc8b42427af324186fc86e61.jpg">
     <h3>Premium Leather Cap</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(725, `Premium Leather Cap`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(725, `Premium Leather Cap`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">30% OFF</span>
     <img src="mens/Shirtsmen/8daea9aca5119040ccdecc01559e1025.jpg">
     <h3>Classic White Formal Shirt</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6709, `Classic White Formal Shirt`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6709, `Classic White Formal Shirt`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -458,7 +519,7 @@
     <img src="mens/Shirtsmen/7406ffe68f296b25cb19224669d544a2.jpg">
     <h3>Checked Casual Shirt</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4996, `Checked Casual Shirt`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4996, `Checked Casual Shirt`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -466,7 +527,7 @@
     <img src="mens/Shirtsmen/77900ac0156261792fe55895dd502a05.jpg">
     <h3>Blue Denim Shirt</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5957, `Blue Denim Shirt`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5957, `Blue Denim Shirt`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -474,7 +535,7 @@
     <img src="mens/Shirtsmen/a32c2e41ad7cafa104fbc8b0b8707deb.jpg">
     <h3>Black Slim Fit Shirt</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9209, `Black Slim Fit Shirt`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9209, `Black Slim Fit Shirt`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -482,7 +543,7 @@
     <img src="mens/Shirtsmen/b4045f5494bd038fd08f8b73557d2ceb.jpg">
     <h3>Striped Office Shirt</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7143, `Striped Office Shirt`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7143, `Striped Office Shirt`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -490,7 +551,7 @@
     <img src="mens/Braceletsmen/7bb0ac3e894697abb60a4c022590ab2d.jpg">
     <h3>Vintage Copper Bracelet</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5683, `Vintage Copper Bracelet`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5683, `Vintage Copper Bracelet`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -498,7 +559,7 @@
     <img src="mens/Shirtsmen/d3d5a5951fe8acd5eecf412e78780be6.jpg">
     <h3>Premium Silk Shirt</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5901, `Premium Silk Shirt`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5901, `Premium Silk Shirt`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 
@@ -508,14 +569,14 @@
     <img src="mens/Shirtsmen/e5f6e4d945273a91df764ca10f8cce1e.jpg">
     <h3>Grey Casual Shirt</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6947, `Grey Casual Shirt`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6947, `Grey Casual Shirt`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Sunglassesmen/932eb3cde0bb9496ca7cbdc55f386df9.jpg">
     <h3>Sport Style Sunglasses</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1661, `Sport Style Sunglasses`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1661, `Sport Style Sunglasses`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -523,14 +584,14 @@
     <img src="mens/Shirtsmen/fcd705d115bfd3594f21aac47636458c.jpg">
     <h3>Maroon Party Wear Shirt</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3077, `Maroon Party Wear Shirt`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3077, `Maroon Party Wear Shirt`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">40% OFF</span>
     <img src="mens/Shoesmen/4e1b7ad33a60198496aaf3ab1bec24d6.jpg">
     <h3>Running Sports Shoes</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4674, `Running Sports Shoes`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4674, `Running Sports Shoes`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -538,7 +599,7 @@
     <img src="mens/Shoesmen/21b681efac16ea401730a217315bde60.jpg">
     <h3>Casual White Sneakers</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2715, `Casual White Sneakers`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2715, `Casual White Sneakers`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -546,7 +607,7 @@
     <img src="mens/Shoesmen/60ecedcfd80f826ccb83534d19d0d867.jpg">
     <h3>Black Formal Shoes</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5848, `Black Formal Shoes`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5848, `Black Formal Shoes`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -554,7 +615,7 @@
     <img src="mens/Shoesmen/507c11dd5cae613163d93dc9ceb82305.jpg">
     <h3>Slip-On Loafers</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(860, `Slip-On Loafers`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(860, `Slip-On Loafers`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -562,7 +623,7 @@
     <img src="mens/Shoesmen/009929dbbf2841c77ec810b762fd3ff6.jpg">
     <h3>High-Top Street Shoes</h3>
             <p class="price">₹2299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3614, `High-Top Street Shoes`, 2299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3614, `High-Top Street Shoes`, 2299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -570,7 +631,7 @@
     <img src="mens/Shoesmen/a24c22590799bc5b133559aadcf3121f.jpg">
     <h3>Comfort Walking Shoes</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1625, `Comfort Walking Shoes`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1625, `Comfort Walking Shoes`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 
@@ -580,7 +641,7 @@
     <img src="mens/Shirtsmen/dabd62a983d12f59c8d7620933baa113.jpg">
     <h3>Floral Printed Shirt</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7784, `Floral Printed Shirt`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7784, `Floral Printed Shirt`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -588,21 +649,21 @@
     <img src="mens/Shoesmen/df8825646b7d551a86945d102308ac0b.jpg">
     <h3>Lightweight Training Shoes</h3>
             <p class="price">₹1699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7899, `Lightweight Training Shoes`, 1699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7899, `Lightweight Training Shoes`, 1699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="mens/Sunglassesmen/58e6454cce3dd044b89ba39a302526fa.jpg">
     <h3>Classic Aviator Sunglasses</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6227, `Classic Aviator Sunglasses`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6227, `Classic Aviator Sunglasses`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Sunglassesmen/67dcc5c5515505fe0f44476d4600866c.jpg">
     <h3>Modern Square Frame</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5758, `Modern Square Frame`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5758, `Modern Square Frame`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -610,7 +671,7 @@
     <img src="mens/Sunglassesmen/267b370fe18997abaf5a2efbc8bd1d98.jpg">
     <h3>Premium Metal Frame</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4210, `Premium Metal Frame`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4210, `Premium Metal Frame`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 
@@ -620,7 +681,7 @@
     <img src="mens/Sunglassesmen/97419fd18f3eff89b874801968cdb941.jpg">
     <h3>Designer Pilot Glasses</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5160, `Designer Pilot Glasses`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5160, `Designer Pilot Glasses`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -628,21 +689,21 @@
     <img src="mens/Sunglassesmen/7814841761a19cfb5eb22614e8829f14.jpg">
     <h3>Luxury Frame Sunglasses</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9203, `Luxury Frame Sunglasses`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9203, `Luxury Frame Sunglasses`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Sunglassesmen/c89a997fe9a62dc1a786ebc687ce8ad0.jpg">
     <h3>Minimal Fashion Glasses</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4658, `Minimal Fashion Glasses`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4658, `Minimal Fashion Glasses`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Sunglassesmen/d47d691a2062e2afafb4cf959a8cbe91.jpg">
     <h3>Urban Trend Sunglasses</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3006, `Urban Trend Sunglasses`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3006, `Urban Trend Sunglasses`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -650,35 +711,35 @@
     <img src="mens/Sunglassesmen/dddd0bda10ab9058cae356e090af475f.jpg">
     <h3>Elite Collection Frame</h3>
             <p class="price">₹2299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4467, `Elite Collection Frame`, 2299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4467, `Elite Collection Frame`, 2299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Sunglassesmen/e5d32e5b44e84b85cb01e7df7902ce3d.jpg">
     <h3>Classic Everyday Shades</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4141, `Classic Everyday Shades`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4141, `Classic Everyday Shades`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Sunglassesmen/e8250435398bb482280bee16391b93ab.jpg">
     <h3>Signature Edition Sunglasses</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5540, `Signature Edition Sunglasses`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5540, `Signature Edition Sunglasses`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="mens/Tshirtsmen/4e899d9c8a0e43658af2ff8af4077284.jpg">
     <h3>Classic Crew Neck T-Shirt</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4320, `Classic Crew Neck T-Shirt`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4320, `Classic Crew Neck T-Shirt`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/4ec664e69d296a9d2df46979e0a45a01.jpg">
     <h3>Minimal Graphic T-Shirt</h3>
             <p class="price">₹749</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5616, `Minimal Graphic T-Shirt`, 749)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5616, `Minimal Graphic T-Shirt`, 749, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -686,14 +747,14 @@
     <img src="mens/Tshirtsmen/5d42f6ef46381fe9d7006701ef8e1bb4.jpg">
     <h3>Oversized Street Fit T-Shirt</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8274, `Oversized Street Fit T-Shirt`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8274, `Oversized Street Fit T-Shirt`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/6d54536b350baa093e812a3fb6473d1a.jpg">
     <h3>Premium Cotton T-Shirt</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8558, `Premium Cotton T-Shirt`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8558, `Premium Cotton T-Shirt`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -701,14 +762,14 @@
     <img src="mens/Tshirtsmen/27b5a1602087a7113d58118e357bdc54.jpg">
     <h3>Printed Casual T-Shirt</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(220, `Printed Casual T-Shirt`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(220, `Printed Casual T-Shirt`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/53ec97dc3af25ffff291c87c54e93136.jpg">
     <h3>Half Sleeve Everyday T-Shirt</h3>
             <p class="price">₹649</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6461, `Half Sleeve Everyday T-Shirt`, 649)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6461, `Half Sleeve Everyday T-Shirt`, 649, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -716,21 +777,21 @@
     <img src="mens/Tshirtsmen/0811dfcd6951969a18e4d80069203f51.jpg">
     <h3>Typography Design T-Shirt</h3>
             <p class="price">₹849</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9376, `Typography Design T-Shirt`, 849)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9376, `Typography Design T-Shirt`, 849, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/878b514cbf74837c2cb5c0fb598b96d2.jpg">
     <h3>Round Neck Regular Fit T-Shirt</h3>
             <p class="price">₹599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3474, `Round Neck Regular Fit T-Shirt`, 599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3474, `Round Neck Regular Fit T-Shirt`, 599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/924720f232ea063ead0e0bab398aa590.jpg">
     <h3>Urban Style T-Shirt</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5693, `Urban Style T-Shirt`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5693, `Urban Style T-Shirt`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -738,35 +799,35 @@
     <img src="mens/Tshirtsmen/c45bea76a88483f49bce5a936d46e62e.jpg">
     <h3>Comfort Fit Casual T-Shirt</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7308, `Comfort Fit Casual T-Shirt`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7308, `Comfort Fit Casual T-Shirt`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/df323e4927de0162e6ec6a22617ce8bf.jpg">
     <h3>Summer Essential T-Shirt</h3>
             <p class="price">₹649</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8832, `Summer Essential T-Shirt`, 649)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8832, `Summer Essential T-Shirt`, 649, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Tshirtsmen/e417f79694faba1073d4b7ccce30a750.jpg">
     <h3>Signature Collection T-Shirt</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3205, `Signature Collection T-Shirt`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3205, `Signature Collection T-Shirt`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">25% OFF</span>
     <img src="mens/Walletsmen/Wallet3.jpg">
     <h3>Classic Leather Wallet</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7902, `Classic Leather Wallet`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7902, `Classic Leather Wallet`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Walletsmen/Wallet4.jpg">
     <h3>Slim Card Holder Wallet</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4226, `Slim Card Holder Wallet`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4226, `Slim Card Holder Wallet`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -774,14 +835,14 @@
     <img src="mens/Walletsmen/Wallet5.jpg">
     <h3>Premium Fold Wallet</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8742, `Premium Fold Wallet`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8742, `Premium Fold Wallet`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Walletsmen/Wallet6.jpg">
     <h3>Compact Travel Wallet</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4456, `Compact Travel Wallet`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4456, `Compact Travel Wallet`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -789,21 +850,21 @@
     <img src="mens/Walletsmen/Wallet7.jpg">
     <h3>Minimalist Daily Wallet</h3>
             <p class="price">₹749</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6814, `Minimalist Daily Wallet`, 749)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6814, `Minimalist Daily Wallet`, 749, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Walletsmen/Wallet8.jpg">
     <h3>Multi Slot Organizer Wallet</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3458, `Multi Slot Organizer Wallet`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3458, `Multi Slot Organizer Wallet`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Walletsmen/Wallet9.jpg">
     <h3>Secure Zip Wallet</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7738, `Secure Zip Wallet`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7738, `Secure Zip Wallet`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -811,21 +872,21 @@
     <img src="mens/Walletsmen/Wallet10.jpg">
     <h3>Executive Style Wallet</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5628, `Executive Style Wallet`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5628, `Executive Style Wallet`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">30% OFF</span>
     <img src="mens/Watchesmen/Watch3.jpg">
     <h3>Classic Analog Watch</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1631, `Classic Analog Watch`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1631, `Classic Analog Watch`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Watchesmen/Watch5.jpg">
     <h3>Minimal Dial Watch</h3>
             <p class="price">₹2199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4616, `Minimal Dial Watch`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4616, `Minimal Dial Watch`, 2199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -833,21 +894,21 @@
     <img src="mens/Watchesmen/Watch6.jpg">
     <h3>Premium Chronograph Watch</h3>
             <p class="price">₹3499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(369, `Premium Chronograph Watch`, 3499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(369, `Premium Chronograph Watch`, 3499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Watchesmen/Watch4.jpg">
     <h3>Smart Digital Watch</h3>
             <p class="price">₹22,999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(353, `Smart Digital Watch`, 22999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(353, `Smart Digital Watch`, 22999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Watchesmen/Watch7.jpg">
     <h3>Luxury Strap Watch</h3>
             <p class="price">₹11,999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9113, `Luxury Strap Watch`, 11999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9113, `Luxury Strap Watch`, 11999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -855,21 +916,21 @@
     <img src="mens/Watchesmen/Watch8.jpg">
     <h3>Sport Performance Watch</h3>
             <p class="price">₹21,799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5145, `Sport Performance Watch`, 21799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5145, `Sport Performance Watch`, 21799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Watchesmen/Watch9.jpg">
     <h3>Elegant Formal Watch</h3>
             <p class="price">₹5,599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(411, `Elegant Formal Watch`, 5599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(411, `Elegant Formal Watch`, 5599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="mens/Watchesmen/Watch10.jpg">
     <h3>Signature Collection Watch</h3>
             <p class="price">₹4299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(131, `Signature Collection Watch`, 4299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(131, `Signature Collection Watch`, 4299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
     </section>
 
@@ -880,11 +941,11 @@
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-column">
-            <h3>🧙 Wizard</h3>
-            <p>India's leading AI-powered fashion and electronics destination. Discover the latest trends with smart recommendations.</p>
-            <p><i class="fas fa-phone"></i> +91 1800 123 4567</p>
-            <p><i class="fas fa-envelope"></i> support@wizard.com</p>
-            <p><i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka, India</p>
+            <h3>Wizard</h3>
+            <p>India's AI-powered e-commerce platform offering the latest in fashion, electronics, and lifestyle products.</p>
+            <p><i class="fas fa-phone"></i> +91 7348016634</p>
+            <p><i class="fas fa-envelope"></i> support@wizardstore.in</p>
+            <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan, India</p>
             <div class="social-links">
                 <a href="#"><i class="fab fa-instagram"></i></a>
                 <a href="#"><i class="fab fa-twitter"></i></a>
@@ -893,32 +954,32 @@
             </div>
         </div>
         <div class="footer-column">
-            <h3>Shop Categories</h3>
-            <p><a href="men.html">Men's Fashion</a></p>
-            <p><a href="women.html">Women's Fashion</a></p>
+            <h3>Shop</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">All Products</a></p>
+            <p><a href="men.html">Men's Collection</a></p>
+            <p><a href="women.html">Women's Collection</a></p>
             <p><a href="electronics.html">Electronics</a></p>
-            <p><a href="shop.html">Shoes & Accessories</a></p>
-            <p><a href="shop.html">New Arrivals</a></p>
         </div>
         <div class="footer-column">
-            <h3>Customer Service</h3>
-            <p><a href="contact.html">Help Center</a></p>
+            <h3>Help</h3>
             <p><a href="track.html">Track Order</a></p>
-            <p><a href="contact.html">Shipping & Returns</a></p>
+            <p><a href="contact.html">Contact Support</a></p>
+            <p><a href="#">Shipping & Returns</a></p>
             <p><a href="#">Privacy Policy</a></p>
             <p><a href="#">Terms & Conditions</a></p>
         </div>
         <div class="footer-column">
             <h3>Stay Updated</h3>
             <p>Subscribe to our newsletter for exclusive offers and updates.</p>
-            <div style="display: flex; margin-top: 15px;">
-                <input type="email" placeholder="Your email address" style="padding: 10px; border: none; outline: none; border-radius: 4px 0 0 4px; width: 100%;">
-                <button style="padding: 10px 15px; background: var(--primary); color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">Subscribe</button>
+            <div class="newsletter-bar">
+                <input type="email" placeholder="Your email">
+                <button>Subscribe</button>
             </div>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2024 Wizard E-Commerce. All Rights Reserved.</p>
+        <p>© 2026 Wizard E-Commerce. All Rights Reserved by Shivendu and Vishesh.</p>
         <div class="payment-methods">
             <span>💳 UPI</span>
             <span>💰 COD</span>
@@ -955,13 +1016,15 @@
         <div class="bot-msg">
             <div class="msg-avatar">🤖</div>
             <div class="msg-content">
-                👋 Hi! I'm <strong>Wizzy</strong>, your AI shopping assistant!<br><br>
+                👋 Hey there! I'm <strong>Wizzy</strong> — your personal style advisor & shopping bestie! 🛍️✨<br><br>
                 I can help you with:<br>
-                • 📦 Track your order<br>
-                • 🛍️ Product recommendations<br>
+                • 🔥 Product recommendations & deals<br>
+                • 👕 Style & outfit advice<br>
+                • 📏 Size & fit guidance<br>
+                • 📦 Order tracking<br>
                 • 🔄 Returns & refunds<br>
                 • 💳 Payment info<br><br>
-                What can I help you with? 😊
+                What's on your mind? 😊
             </div>
         </div>
     </div>

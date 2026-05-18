@@ -2,10 +2,12 @@
  * ============================================================
  * WIZARD E-Commerce - Main JavaScript
  * Features: Auth, Cart, Chatbot, Search, Toast, Tracking
+ * Enhanced: Dynamic Quantity Controls, Live Cart Updates
  * ============================================================
  */
 
-const API = 'http://localhost:5000/api';
+// const API = 'http://localhost:5000/api';
+const API = '/api';
 
 /* ======================== TOAST NOTIFICATIONS ======================== */
 function showToast(msg, type = 'success', duration = 3500) {
@@ -74,11 +76,11 @@ async function updateCartCount() {
         badge.style.display = 'none';
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 }
 
-/* ======================== CART (Static fallback) ======================== */
-// localStorage cart for offline mode
+/* ======================== CART (Enhanced with Quantity Controls) ======================== */
+// localStorage cart for offline mode - now stores images
 function getLocalCart() {
   return JSON.parse(localStorage.getItem('wizard_cart') || '[]');
 }
@@ -96,37 +98,215 @@ function updateLocalCartBadge() {
   }
 }
 
-async function addToCartStatic(id, name, price) {
+/**
+ * Get the quantity of a product currently in the local cart
+ */
+function getLocalCartQty(id) {
+  const cart = getLocalCart();
+  const item = cart.find(i => i.id === id);
+  return item ? item.qty : 0;
+}
+
+/**
+ * Get the image URL for a product from the product card's img element
+ */
+function getProductImage(btnElement) {
+  const card = btnElement.closest('.product-card');
+  if (card) {
+    const img = card.querySelector('img');
+    if (img) return img.getAttribute('src');
+  }
+  return '';
+}
+
+/**
+ * Enhanced Add to Cart - now shows inline quantity controls
+ * @param {number} id - Product ID
+ * @param {string} name - Product name
+ * @param {number} price - Product price
+ * @param {HTMLElement} btnElement - The button that was clicked
+ */
+async function addToCartStatic(id, name, price, btnElement) {
+  // Get image from product card
+  const imageUrl = btnElement ? getProductImage(btnElement) : '';
+
   // Try API first
   try {
     const res = await fetch(`${API}/cart/add`, {
       method: 'POST', credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ product_id: id, quantity: 1 })
+      body: JSON.stringify({ product_id: id, quantity: 1, image_url: imageUrl })
     });
     const data = await res.json();
     if (data.success) {
       showToast(`${name} added to cart! 🛒`, 'success');
       updateCartCount();
+      // Show quantity controls
+      if (btnElement) showQuantityControls(btnElement, id, name, price, 1, imageUrl);
       return;
     } else if (res.status === 401) {
       // Not logged in - use localStorage
-      addToLocalCart(id, name, price);
+      addToLocalCart(id, name, price, imageUrl);
+      if (btnElement) showQuantityControls(btnElement, id, name, price, getLocalCartQty(id), imageUrl);
       return;
     }
   } catch (e) {
     // API offline - use localStorage
-    addToLocalCart(id, name, price);
+    addToLocalCart(id, name, price, imageUrl);
+    if (btnElement) showQuantityControls(btnElement, id, name, price, getLocalCartQty(id), imageUrl);
   }
 }
 
-function addToLocalCart(id, name, price) {
+function addToLocalCart(id, name, price, imageUrl) {
   const cart = getLocalCart();
   const existing = cart.find(i => i.id === id);
-  if (existing) { existing.qty += 1; }
-  else { cart.push({ id, name, price, qty: 1 }); }
+  if (existing) {
+    existing.qty += 1;
+    if (imageUrl) existing.image = imageUrl;
+  } else {
+    cart.push({ id, name, price, qty: 1, image: imageUrl || '' });
+  }
   saveLocalCart(cart);
   showToast(`${name} added to cart! 🛒 (Login to sync)`, 'info');
+}
+
+/**
+ * Replace the Add to Cart button with quantity controls
+ */
+function showQuantityControls(btnElement, id, name, price, qty, imageUrl) {
+  const wrapper = btnElement.closest('.wizard-cart-wrapper') || btnElement.parentNode;
+
+  // Create quantity control container
+  const qtyContainer = document.createElement('div');
+  qtyContainer.className = 'wizard-qty-inline';
+  qtyContainer.setAttribute('data-product-id', id);
+  qtyContainer.innerHTML = `
+    <button class="wizard-qty-btn wizard-qty-minus" onclick="updateProductQty(${id}, '${name.replace(/'/g, "\\'")}', ${price}, -1, this, '${(imageUrl || '').replace(/'/g, "\\'")}')">
+      <i class="fas fa-minus"></i>
+    </button>
+    <span class="wizard-qty-value" id="qty-val-${id}">${qty}</span>
+    <button class="wizard-qty-btn wizard-qty-plus" onclick="updateProductQty(${id}, '${name.replace(/'/g, "\\'")}', ${price}, 1, this, '${(imageUrl || '').replace(/'/g, "\\'")}')">
+      <i class="fas fa-plus"></i>
+    </button>
+  `;
+
+  // Animate transition
+  btnElement.style.transform = 'scale(0.8)';
+  btnElement.style.opacity = '0';
+
+  setTimeout(() => {
+    btnElement.replaceWith(qtyContainer);
+    qtyContainer.style.animation = 'wizardQtyFadeIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+  }, 150);
+}
+
+/**
+ * Update product quantity from inline controls on product cards
+ */
+async function updateProductQty(id, name, price, delta, btnElement, imageUrl) {
+  const cart = getLocalCart();
+  const existing = cart.find(i => i.id === id);
+  const currentQty = existing ? existing.qty : 0;
+  const newQty = currentQty + delta;
+
+  // Animate the qty value
+  const qtyVal = document.getElementById(`qty-val-${id}`);
+  if (qtyVal) {
+    qtyVal.classList.add('wizard-qty-bounce');
+    setTimeout(() => qtyVal.classList.remove('wizard-qty-bounce'), 300);
+  }
+
+  if (newQty <= 0) {
+    // Remove from cart & restore Add to Cart button
+    const idx = cart.findIndex(i => i.id === id);
+    if (idx >= 0) cart.splice(idx, 1);
+    saveLocalCart(cart);
+
+    // Try API removal
+    try {
+      await fetch(`${API}/cart/update_by_product`, {
+        method: 'PUT', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: id, quantity: 0 })
+      });
+      updateCartCount();
+    } catch (e) { }
+
+    // Restore the Add to Cart button
+    const qtyContainer = btnElement.closest('.wizard-qty-inline');
+    if (qtyContainer) {
+      restoreAddToCartButton(qtyContainer, id, name, price);
+    }
+    showToast(`${name} removed from cart`, 'info');
+    return;
+  }
+
+  // Update local cart
+  if (existing) {
+    existing.qty = newQty;
+    if (imageUrl) existing.image = imageUrl;
+  } else {
+    cart.push({ id, name, price, qty: newQty, image: imageUrl || '' });
+  }
+  saveLocalCart(cart);
+
+  // Update display
+  if (qtyVal) qtyVal.textContent = newQty;
+
+  // Try API update
+  try {
+    await fetch(`${API}/cart/update_by_product`, {
+      method: 'PUT', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product_id: id, quantity: newQty })
+    });
+    updateCartCount();
+  } catch (e) { }
+}
+
+/**
+ * Restore the "Add to Cart" button when quantity reaches 0
+ */
+function restoreAddToCartButton(qtyContainer, id, name, price) {
+  const newBtn = document.createElement('button');
+  newBtn.className = 'add-cart-btn';
+  newBtn.innerHTML = `<i class="fas fa-cart-plus"></i> Add to Cart`;
+  newBtn.onclick = function () { addToCartStatic(id, name, price, this); };
+
+  qtyContainer.style.transform = 'scale(0.8)';
+  qtyContainer.style.opacity = '0';
+
+  setTimeout(() => {
+    qtyContainer.replaceWith(newBtn);
+    newBtn.style.animation = 'wizardQtyFadeIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+  }, 150);
+}
+
+/**
+ * Initialize quantity controls for products already in cart on page load
+ */
+function initProductCardQuantities() {
+  const cart = getLocalCart();
+  if (cart.length === 0) return;
+
+  document.querySelectorAll('.add-cart-btn').forEach(btn => {
+    // Extract product ID from onclick attribute
+    const onclickAttr = btn.getAttribute('onclick');
+    if (!onclickAttr) return;
+
+    const match = onclickAttr.match(/addToCartStatic\((\d+),\s*[`']([^`']+)[`'],\s*(\d+)/);
+    if (!match) return;
+
+    const [, idStr, name, priceStr] = match;
+    const id = parseInt(idStr);
+    const price = parseInt(priceStr);
+
+    const cartItem = cart.find(i => i.id === id);
+    if (cartItem && cartItem.qty > 0) {
+      const imageUrl = cartItem.image || getProductImage(btn);
+      showQuantityControls(btn, id, name, price, cartItem.qty, imageUrl);
+    }
+  });
 }
 
 function addToWishlist(id) {
@@ -238,7 +418,7 @@ async function sendMessage() {
     messagesDiv.innerHTML += `
       <div class="bot-msg">
         <div class="msg-avatar">🤖</div>
-        <div class="msg-content">${reply.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+        <div class="msg-content">${formatBotMessage(reply)}</div>
       </div>`;
   } catch (e) {
     document.getElementById(typingId)?.remove();
@@ -247,10 +427,20 @@ async function sendMessage() {
     messagesDiv.innerHTML += `
       <div class="bot-msg">
         <div class="msg-avatar">🤖</div>
-        <div class="msg-content">${offline}</div>
+        <div class="msg-content">${formatBotMessage(offline)}</div>
       </div>`;
   }
   messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+/**
+ * Format bot message: convert markdown bold, bullets, and newlines to HTML
+ */
+function formatBotMessage(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
 }
 
 function clearChat() {
@@ -258,19 +448,34 @@ function clearChat() {
   if (div) div.innerHTML = `
     <div class="bot-msg">
       <div class="msg-avatar">🤖</div>
-      <div class="msg-content">Chat cleared! 👋 How can I help you?</div>
+      <div class="msg-content">Chat cleared! 👋 I'm <strong>Wizzy</strong>, your personal shopping assistant. What can I help you with?</div>
     </div>`;
   chatHistory = [];
 }
 
 function getOfflineResponse(msg) {
   const m = msg.toLowerCase();
-  if (m.includes('order') || m.includes('track')) return '📦 Go to <strong>My Orders</strong> page to track your order status!';
-  if (m.includes('return') || m.includes('refund')) return '🔄 7-day easy returns! Refund in 5-7 business days.';
-  if (m.includes('delivery') || m.includes('shipping')) return '🚚 FREE delivery above ₹499. Metro: 2-3 days, Others: 3-5 days.';
-  if (m.includes('payment') || m.includes('pay')) return '💳 We accept COD, UPI (GPay, PhonePe), Cards & Net Banking!';
-  if (m.includes('hello') || m.includes('hi')) return '👋 Hello! Welcome to Wizard! How can I help you today?';
-  return '🤖 I\'m having trouble connecting. Please try again or contact us at <strong>+91 7348016634</strong>';
+  if (m.includes('order') || m.includes('track'))
+    return '📦 Head to <strong>My Orders</strong> or the <strong>Track Order</strong> page to see real-time updates! Drop your Order ID here if you need help 🚚';
+  if (m.includes('return') || m.includes('refund'))
+    return '🔄 <strong>7-day easy returns!</strong> Items must be unused with tags. Refund in 5-7 business days. Go to My Orders → Return/Exchange ✨';
+  if (m.includes('delivery') || m.includes('shipping'))
+    return '🚚 <strong>FREE delivery</strong> above ₹499! Metro: 2-3 days, Others: 3-5 days. Express delivery available for ₹99 extra ⚡';
+  if (m.includes('payment') || m.includes('pay') || m.includes('cod'))
+    return '💳 We accept <strong>COD, UPI</strong> (GPay, PhonePe, Paytm), <strong>Cards & Net Banking</strong>. All payments are 100% secure! 🔒';
+  if (m.includes('shoe') || m.includes('sneaker'))
+    return '👟 <strong>Hot Shoe Picks:</strong><br>• Running Sports Shoes — ₹1,999 ⭐4.6<br>• Casual White Sneakers — ₹1,799<br>• Leather Brown Boots — ₹2,999<br><br>White sneakers go with everything! 🔥';
+  if (m.includes('suggest') || m.includes('recommend') || m.includes('best'))
+    return '🛍️ <strong>Top Picks:</strong><br>• Rosewood T-Shirt — ₹2,499 🔥<br>• Smart Watch Pro — ₹2,499 ⭐4.6<br>• Running Shoes — ₹1,999<br><br>Tell me your <strong>budget</strong> and <strong>style</strong> for personalized picks! 🎯';
+  if (m.includes('size') || m.includes('fit'))
+    return '📏 <strong>Fit Guide:</strong><br>• Slim Fit — modern, body-hugging<br>• Regular — everyday comfort<br>• Oversized — streetwear vibes<br><br>When in doubt, <strong>size up!</strong> Free exchange if it doesn\'t fit 🔄';
+  if (m.includes('outfit') || m.includes('style') || m.includes('wear'))
+    return '🎨 <strong>Outfit Inspo:</strong><br>• Casual: T-Shirt + White Sneakers + Cap<br>• Street: Rosewood Tee + Running Shoes + Shades<br>• Ethnic: Anarkali Kurti + Jhumka + Clutch<br><br>Tell me the occasion! 🎯';
+  if (m.includes('hello') || m.includes('hi') || m.includes('hey'))
+    return '👋 <strong>Hey! Welcome to Wizard!</strong> I\'m Wizzy — your style advisor, deal finder, and shopping bestie! 🛍️✨<br><br>What can I help you with today?';
+  if (m.includes('thank'))
+    return '😊 <strong>Anytime!</strong> Happy shopping at Wizard! Need anything else? I\'m always here! 🧙✨';
+  return '🧙 Hey! I\'m <strong>Wizzy</strong>, your personal shopping assistant!<br><br>Try asking me:<br>• <em>"Best shoes under ₹2000"</em><br>• <em>"Suggest an outfit"</em><br>• <em>"Track my order"</em><br>• <em>"What size should I get?"</em><br><br>Or contact us: <strong>+91 7348016634</strong>';
 }
 
 function escapeHtml(text) {
@@ -323,6 +528,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateLocalCartBadge();
   loadFeaturedProducts();
   initFlashTimer();
+  // Initialize quantity controls for items already in cart
+  setTimeout(() => initProductCardQuantities(), 300);
 });
 
 async function loadFeaturedProducts() {

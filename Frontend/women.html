@@ -15,13 +15,79 @@
 </head>
 <body>
 
+
     <!-- Navbar -->
     
+
+
 <!-- ===================== TOAST NOTIFICATIONS ===================== -->
 <div id="toast-container" class="toast-container"></div>
 
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar" id="navbar">
+    <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
+        <img src="images/svlogo.png" alt="Wizard Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="logo-text" style="display:none">Wizard</span>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-link">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </a>
+        <a href="login.html" class="nav-link" id="auth-link">
+            <i class="fas fa-user-circle"></i>
+            <span id="auth-label">Login</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="about.html" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span>About</span>
+        </a>
+        <a href="cart.html" class="nav-link cart-link" id="cart-nav">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+    <a href="men.html"><i class="fas fa-male"></i> Men</a>
+    <a href="women.html"><i class="fas fa-female"></i> Women</a>
+    <a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a>
+    <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+</div>
+
+
+<!-- ===================== TOAST NOTIFICATIONS ===================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<!-- <nav class="navbar" id="navbar">
     <div class="logo" style="cursor:pointer" onclick="window.location.href='index.html'">
         <span class="logo-text">🧙 Wizard</span>
     </div>
@@ -68,7 +134,7 @@
     <a href="contact.html"><i class="fas fa-headset"></i> Support</a>
     <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
     <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
-</div>
+</div> -->
 
     <!-- Women Hero Section -->
 <section class="women-hero">
@@ -133,14 +199,14 @@
                 <img src="Folder2women/Tshirtwomen/4f541a1223ae095265598bc4c466339d.jpg">
                 <h3>Floral Printed Dress</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6836, `Floral Printed Dress`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6836, `Floral Printed Dress`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
             </div>
 
            <div class="product-card">
     <img src="Folder2women/Tshirtwomen/09c5dd7a635ac0d552aa16ead16d1ea9.jpg">
     <h3>Casual Graphic T-Shirt</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9759, `Casual Graphic T-Shirt`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9759, `Casual Graphic T-Shirt`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -148,14 +214,14 @@
     <img src="Folder2women/Tshirtwomen/9c64adf8a984abae655633e160b5b80b.jpg">
     <h3>Oversized Printed T-Shirt</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1305, `Oversized Printed T-Shirt`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1305, `Oversized Printed T-Shirt`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Tshirtwomen/9d72a93dce1d294d1f5c14ba3f3cbca9.jpg">
     <h3>Minimal Design T-Shirt</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3695, `Minimal Design T-Shirt`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3695, `Minimal Design T-Shirt`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -163,14 +229,14 @@
     <img src="Folder2women/Tshirtwomen/253f8c3cd2caac00703c9ca33e1d4c54.jpg">
     <h3>Premium Cotton T-Shirt</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8558, `Premium Cotton T-Shirt`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8558, `Premium Cotton T-Shirt`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Tshirtwomen/754fbb0d9a7c313ca94a3706fd661436.jpg">
     <h3>Comfort Fit T-Shirt</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4649, `Comfort Fit T-Shirt`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4649, `Comfort Fit T-Shirt`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -178,14 +244,14 @@
     <img src="Folder2women/Tshirtwomen/d4ac7cdf3b7a771fb9066918a4224f31.jpg">
     <h3>Street Style T-Shirt</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1737, `Street Style T-Shirt`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1737, `Street Style T-Shirt`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Tshirtwomen/daa7c48e2deb0e59b23b1139572d5005.jpg">
     <h3>Everyday Basic T-Shirt</h3>
             <p class="price">₹649</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3937, `Everyday Basic T-Shirt`, 649)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3937, `Everyday Basic T-Shirt`, 649, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -193,14 +259,14 @@
     <img src="Folder2women/Tshirtwomen/f421d529502cebecd3767a3cad53173c.jpg">
     <h3>Trendy Crop T-Shirt</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1544, `Trendy Crop T-Shirt`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1544, `Trendy Crop T-Shirt`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Tshirtwomen/f568d8dca0becd0214e00a313b8ce9c8.jpg">
     <h3>Signature Collection T-Shirt</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3205, `Signature Collection T-Shirt`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3205, `Signature Collection T-Shirt`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -208,14 +274,14 @@
     <img src="Folder2women/Clipwomen/2f977fa6a7191101e0c513fbdeb3061a.jpg">
     <h3>Elegant Pearl Hair Clip</h3>
             <p class="price">₹299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4114, `Elegant Pearl Hair Clip`, 299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4114, `Elegant Pearl Hair Clip`, 299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Clipwomen/52b274599760cf89f60ebd627b3860d1.jpg">
     <h3>Minimal Metal Hair Clip</h3>
             <p class="price">₹249</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3221, `Minimal Metal Hair Clip`, 249)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3221, `Minimal Metal Hair Clip`, 249, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -223,14 +289,14 @@
     <img src="Folder2women/Clipwomen/53cc5ffc6dda986925bb6a696bac336b.jpg">
     <h3>Designer Floral Hair Clip</h3>
             <p class="price">₹349</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3836, `Designer Floral Hair Clip`, 349)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3836, `Designer Floral Hair Clip`, 349, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Clipwomen/8777a07288dea3c1eaf89a7558a7cd18.jpg">
     <h3>Classic Claw Hair Clip</h3>
             <p class="price">₹199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(612, `Classic Claw Hair Clip`, 199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(612, `Classic Claw Hair Clip`, 199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -238,14 +304,14 @@
     <img src="Folder2women/Clipwomen/051767ac0672bc6da9bbbc46e2b52f34.jpg">
     <h3>Premium Crystal Hair Clip</h3>
             <p class="price">₹399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5204, `Premium Crystal Hair Clip`, 399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5204, `Premium Crystal Hair Clip`, 399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Clipwomen/218900baab977512ba23d58ae59d4c0b.jpg">
     <h3>Everyday Casual Hair Clip</h3>
             <p class="price">₹179</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6253, `Everyday Casual Hair Clip`, 179)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6253, `Everyday Casual Hair Clip`, 179, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -253,35 +319,35 @@
     <img src="Folder2women/Clipwomen/d8642994b5ce2dacd19ecd5397ca65f3.jpg">
     <h3>Stylish Party Hair Clip</h3>
             <p class="price">₹329</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9824, `Stylish Party Hair Clip`, 329)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9824, `Stylish Party Hair Clip`, 329, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Clipwomen/ec74db9d101a39383f5fb80d65a14d8d.jpg">
     <h3>Luxury Statement Hair Clip</h3>
             <p class="price">₹449</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3185, `Luxury Statement Hair Clip`, 449)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3185, `Luxury Statement Hair Clip`, 449, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Clipwomen/f515504664d40406a5e7cb474da04350.jpg">
     <h3>Signature Collection Hair Clip</h3>
             <p class="price">₹379</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7502, `Signature Collection Hair Clip`, 379)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7502, `Signature Collection Hair Clip`, 379, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">15% OFF</span>
     <img src="Folder2women/Earingswomen/6e30ede74e8ba1606b5190778da685ac.jpg">
     <h3>Elegant Drop Earrings</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4081, `Elegant Drop Earrings`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4081, `Elegant Drop Earrings`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/2d6788068fa908e5393436dd1ab19d30.jpg">
     <h3>Crystal Stud Earrings</h3>
             <p class="price">₹499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4053, `Crystal Stud Earrings`, 499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4053, `Crystal Stud Earrings`, 499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -289,14 +355,14 @@
     <img src="Folder2women/Earingswomen/2a774358008e75526081c2ecd233f387.jpg">
     <h3>Classic Hoop Earrings</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3528, `Classic Hoop Earrings`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3528, `Classic Hoop Earrings`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/30ec71765df2d9ad7d718a9a1a364b3f.jpg">
     <h3>Traditional Jhumka Set</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1064, `Traditional Jhumka Set`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1064, `Traditional Jhumka Set`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -304,14 +370,14 @@
     <img src="Folder2women/Earingswomen/48ca2a8cfd2c9d0f483ea281924253a3.jpg">
     <h3>Designer Dangle Earrings</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7891, `Designer Dangle Earrings`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7891, `Designer Dangle Earrings`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/359b3e9d3fdba354ca79f7b985e12da1.jpg">
     <h3>Pearl Finish Earrings</h3>
             <p class="price">₹749</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(138, `Pearl Finish Earrings`, 749)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(138, `Pearl Finish Earrings`, 749, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -319,14 +385,14 @@
     <img src="Folder2women/Earingswomen/7874c77668ab93ae08ba85aa8e87a5ae.jpg">
     <h3>Statement Party Earrings</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1149, `Statement Party Earrings`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1149, `Statement Party Earrings`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/171214a67922d0335e706c3bc9bed1a5.jpg">
     <h3>Minimal Bar Earrings</h3>
             <p class="price">₹599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3676, `Minimal Bar Earrings`, 599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3676, `Minimal Bar Earrings`, 599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -334,21 +400,21 @@
     <img src="Folder2women/Earingswomen/553253b56deddb622c8cc426acdf6b86.jpg">
     <h3>Ethnic Mirror Earrings</h3>
             <p class="price">₹849</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2462, `Ethnic Mirror Earrings`, 849)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2462, `Ethnic Mirror Earrings`, 849, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/9369640d0c16f7700f0aa4accbcaa9ba (1).jpg">
     <h3>Geometric Drop Earrings</h3>
             <p class="price">₹699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1293, `Geometric Drop Earrings`, 699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1293, `Geometric Drop Earrings`, 699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/9369640d0c16f7700f0aa4accbcaa9ba.jpg">
     <h3>Luxury Stone Earrings</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6160, `Luxury Stone Earrings`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6160, `Luxury Stone Earrings`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -356,14 +422,14 @@
     <img src="Folder2women/Earingswomen/a72ebc621037193ff0636ebd55c69854.jpg">
     <h3>Vintage Inspired Earrings</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4089, `Vintage Inspired Earrings`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4089, `Vintage Inspired Earrings`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Earingswomen/b69507127707197fda39dbbd1f96b799.jpg">
     <h3>Delicate Chain Earrings</h3>
             <p class="price">₹649</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9760, `Delicate Chain Earrings`, 649)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9760, `Delicate Chain Earrings`, 649, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -371,21 +437,21 @@
     <img src="Folder2women/Earingswomen/f7bae0b68539ccc5bce2a54060c13d65.jpg">
     <h3>Premium Festival Earrings</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4163, `Premium Festival Earrings`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4163, `Premium Festival Earrings`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Jeanswomen/5b984f1e841a4c522db427dd66a8b68e.jpg">
     <h3>High Waist Skinny Jeans</h3>
             <p class="price">₹1699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5071, `High Waist Skinny Jeans`, 1699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5071, `High Waist Skinny Jeans`, 1699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Jeanswomen/6b68f565f9cea062a6349f758bc83f53.jpg">
     <h3>Slim Fit Stretch Jeans</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5453, `Slim Fit Stretch Jeans`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5453, `Slim Fit Stretch Jeans`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -393,14 +459,14 @@
     <img src="Folder2women/Jeanswomen/08de0884213fa860c8f208be893c1ea2.jpg">
     <h3>Relaxed Straight Jeans</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5023, `Relaxed Straight Jeans`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5023, `Relaxed Straight Jeans`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Jeanswomen/19c6b7348b488835566f347498df5317.jpg">
     <h3>Distressed Fit Jeans</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3560, `Distressed Fit Jeans`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3560, `Distressed Fit Jeans`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -408,14 +474,14 @@
     <img src="Folder2women/Jeanswomen/161f7139974ffc1682f59b25a07f1e4d.jpg">
     <h3>Wide Leg Denim Jeans</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6170, `Wide Leg Denim Jeans`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6170, `Wide Leg Denim Jeans`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Jeanswomen/44088d151db0c930507a616042c92031.jpg">
     <h3>Classic Regular Fit Jeans</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8003, `Classic Regular Fit Jeans`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8003, `Classic Regular Fit Jeans`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -423,21 +489,21 @@
     <img src="Folder2women/Jeanswomen/c2247051dfbe26fea23ef2295eb29ba3.jpg">
     <h3>Trendy Bootcut Jeans</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6879, `Trendy Bootcut Jeans`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6879, `Trendy Bootcut Jeans`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Makeupwomen/0c466cccbdf1bbad6c02ce5d69a488c7.jpg">
     <h3>Professional Glam Makeup Kit</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1594, `Professional Glam Makeup Kit`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1594, `Professional Glam Makeup Kit`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Makeupwomen/1d08ecc514af697faa9c76287995bfb9.jpg">
     <h3>Daily Essentials Makeup Set</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4670, `Daily Essentials Makeup Set`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4670, `Daily Essentials Makeup Set`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -445,14 +511,14 @@
     <img src="Folder2women/Makeupwomen/2a4479f75de797a30b01888db3c5156f.jpg">
     <h3>Bridal Complete Makeup Kit</h3>
             <p class="price">₹3999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3707, `Bridal Complete Makeup Kit`, 3999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3707, `Bridal Complete Makeup Kit`, 3999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Makeupwomen/9d395de183fe1aa01900f4f8229d718a.jpg">
     <h3>Travel Friendly Mini Kit</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4296, `Travel Friendly Mini Kit`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4296, `Travel Friendly Mini Kit`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -460,14 +526,14 @@
     <img src="Folder2women/Makeupwomen/14b1377d3f33a8d3cb920092808a8c65.jpg">
     <h3>Luxury Beauty Collection</h3>
             <p class="price">₹4599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8310, `Luxury Beauty Collection`, 4599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8310, `Luxury Beauty Collection`, 4599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Makeupwomen/b01568f97862985834dc01e0631ef382.jpg">
     <h3>Beginner Makeup Starter Kit</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1298, `Beginner Makeup Starter Kit`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1298, `Beginner Makeup Starter Kit`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -475,14 +541,14 @@
     <img src="Folder2women/Makeupwomen/d940e11a31bd7d2f3bd20b503f909c57.jpg">
     <h3>Matte Finish Makeup Kit</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8338, `Matte Finish Makeup Kit`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8338, `Matte Finish Makeup Kit`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Makeupwomen/d8969fc47370882c1517a07ab2adc51c.jpg">
     <h3>All-in-One Beauty Combo</h3>
             <p class="price">₹2799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3578, `All-in-One Beauty Combo`, 2799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3578, `All-in-One Beauty Combo`, 2799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -490,21 +556,21 @@
     <img src="Folder2women/Makeupwomen/eda7e293874615f7cc83a565aaf80ad4.jpg">
     <h3>Premium Party Makeup Kit</h3>
             <p class="price">₹3499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1352, `Premium Party Makeup Kit`, 3499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1352, `Premium Party Makeup Kit`, 3499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Kurtiwomen/4adb94f4884b611379e38cc29d0e069f.jpg">
     <h3>Floral Printed Kurti</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6979, `Floral Printed Kurti`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6979, `Floral Printed Kurti`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Kurtiwomen/4d4938e0fe3b981cc637579d294d50c0.jpg">
     <h3>Elegant Straight Kurti</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(834, `Elegant Straight Kurti`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(834, `Elegant Straight Kurti`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -512,14 +578,14 @@
     <img src="Folder2women/Kurtiwomen/5c6f91933903faa16d2268487c1508d1.jpg">
     <h3>Anarkali Style Kurti</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9212, `Anarkali Style Kurti`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9212, `Anarkali Style Kurti`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Kurtiwomen/7aa5a07692d0e9fa363104a2135291cc.jpg">
     <h3>Casual Cotton Kurti</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5378, `Casual Cotton Kurti`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5378, `Casual Cotton Kurti`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -527,14 +593,14 @@
     <img src="Folder2women/Kurtiwomen/41b3e632f70009d42236578d02f9aa24.jpg">
     <h3>Designer Embroidered Kurti</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9500, `Designer Embroidered Kurti`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9500, `Designer Embroidered Kurti`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Kurtiwomen/98c1911e0d2eb3e9dfde65b372732956.jpg">
     <h3>Office Wear Kurti</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6070, `Office Wear Kurti`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6070, `Office Wear Kurti`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -542,21 +608,21 @@
     <img src="Folder2women/Kurtiwomen/0929aebd06ec8f3c526c75ab8bfbc3b4.jpg">
     <h3>Festive Special Kurti</h3>
             <p class="price">₹1699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7973, `Festive Special Kurti`, 1699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7973, `Festive Special Kurti`, 1699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Kurtiwomen/b2ab92270c1dd03daf35e237d3ef38b7.jpg">
     <h3>Printed A-Line Kurti</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7032, `Printed A-Line Kurti`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7032, `Printed A-Line Kurti`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Kurtiwomen/cbd2b18f773191abd7f905090117156d.jpg">
     <h3>Long Slit Kurti</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3544, `Long Slit Kurti`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3544, `Long Slit Kurti`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -564,21 +630,21 @@
     <img src="Folder2women/Kurtiwomen/dfecd61f69a087c1a0f72f1b4dc36d19.jpg">
     <h3>Premium Party Wear Kurti</h3>
             <p class="price">₹2199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3760, `Premium Party Wear Kurti`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3760, `Premium Party Wear Kurti`, 2199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Perfumewomen/02cb84bbdc83191e35c3fbca87a6f663.jpg">
     <h3>Midnight Bloom Eau De Parfum</h3>
             <p class="price">₹2199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1266, `Midnight Bloom Eau De Parfum`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1266, `Midnight Bloom Eau De Parfum`, 2199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Perfumewomen/6e1e07fd6418f7a2df0adc81dde6a8bc.jpg">
     <h3>Velvet Touch Fragrance</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4978, `Velvet Touch Fragrance`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4978, `Velvet Touch Fragrance`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -586,14 +652,14 @@
     <img src="Folder2women/Perfumewomen/305d10a62ab6dbe5fe776476915e1ea7.jpg">
     <h3>Royal Essence Spray</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2834, `Royal Essence Spray`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2834, `Royal Essence Spray`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Perfumewomen/5944cae0a82fac654f82e3f6fb118237.jpg">
     <h3>Floral Mist Body Perfume</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6166, `Floral Mist Body Perfume`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6166, `Floral Mist Body Perfume`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -601,14 +667,14 @@
     <img src="Folder2women/Perfumewomen/95138e0951241d6b9573fbfea0fb5bfd.jpg">
     <h3>Luxury Oud Collection</h3>
             <p class="price">₹3299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3556, `Luxury Oud Collection`, 3299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3556, `Luxury Oud Collection`, 3299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Perfumewomen/639182738506272d477703b80188a79f.jpg">
     <h3>Fresh Daylight Aroma</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8172, `Fresh Daylight Aroma`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8172, `Fresh Daylight Aroma`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -616,14 +682,14 @@
     <img src="Folder2women/Perfumewomen/a10b0b94f08690201b03435a535ef15b.jpg">
     <h3>Elegant Night Spray</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8632, `Elegant Night Spray`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8632, `Elegant Night Spray`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Perfumewomen/b4b8c724b90bd46bab9aca114739ef61.jpg">
     <h3>Signature Classic Fragrance</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3340, `Signature Classic Fragrance`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3340, `Signature Classic Fragrance`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -631,21 +697,21 @@
     <img src="Folder2women/Perfumewomen/c3fc025e75e131026529370424ccda21.jpg">
     <h3>Premium Gold Edition Perfume</h3>
             <p class="price">₹3599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2468, `Premium Gold Edition Perfume`, 3599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2468, `Premium Gold Edition Perfume`, 3599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Pursewomen/3e828f5d730c60e48ba7ac580ebcbf74.jpg">
     <h3>Classic Handheld Purse</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4222, `Classic Handheld Purse`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4222, `Classic Handheld Purse`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/5fc6b3523501b8b4fa81643a1e4ed465.jpg">
     <h3>Elegant Shoulder Purse</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6485, `Elegant Shoulder Purse`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6485, `Elegant Shoulder Purse`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -653,14 +719,14 @@
     <img src="Folder2women/Pursewomen/6ce9e3adadd1a68067b9948cf2cc204c.jpg">
     <h3>Premium Leather Purse</h3>
             <p class="price">₹2499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(586, `Premium Leather Purse`, 2499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(586, `Premium Leather Purse`, 2499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/9fdb3ec8a13f3f2e46108624ae21e9fa.jpg">
     <h3>Compact Mini Purse</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7687, `Compact Mini Purse`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7687, `Compact Mini Purse`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -668,14 +734,14 @@
     <img src="Folder2women/Pursewomen/13e8eb15bf17023eb0c1a0568bc21f62.jpg">
     <h3>Trendy Crossbody Purse</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3289, `Trendy Crossbody Purse`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3289, `Trendy Crossbody Purse`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/31a83a5ff8457c66f60ae9e884bdc262.jpg">
     <h3>Office Style Purse</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4944, `Office Style Purse`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4944, `Office Style Purse`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -683,21 +749,21 @@
     <img src="Folder2women/Pursewomen/211fe24caf2d92f55e3466ff2422dc42.jpg">
     <h3>Evening Party Purse</h3>
             <p class="price">₹2199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4915, `Evening Party Purse`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4915, `Evening Party Purse`, 2199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/311f8e308f2898dafb1039015b8447af.jpg">
     <h3>Designer Chain Purse</h3>
             <p class="price">₹2699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6410, `Designer Chain Purse`, 2699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6410, `Designer Chain Purse`, 2699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/602068c076c9138ba97f02c3cc2f4367.jpg">
     <h3>Modern Zip Purse</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3044, `Modern Zip Purse`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3044, `Modern Zip Purse`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -705,21 +771,21 @@
     <img src="Folder2women/Pursewomen/954317b35327f2cd48cb5246905dea3f.jpg">
     <h3>Luxury Designer Purse</h3>
             <p class="price">₹3499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(5266, `Luxury Designer Purse`, 3499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(5266, `Luxury Designer Purse`, 3499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/44779419dc810c64ca78c1ab1fd49029.jpg">
     <h3>Daily Use Casual Purse</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1569, `Daily Use Casual Purse`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1569, `Daily Use Casual Purse`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/b0dbd074265c4ff251edaaca19e1d5b5.jpg">
     <h3>Premium Office Tote Purse</h3>
             <p class="price">₹2899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7748, `Premium Office Tote Purse`, 2899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7748, `Premium Office Tote Purse`, 2899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -727,21 +793,21 @@
     <img src="Folder2women/Pursewomen/c8b3b246392406929db36b7541ee7a59.jpg">
     <h3>Festival Special Purse</h3>
             <p class="price">₹1999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(488, `Festival Special Purse`, 1999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(488, `Festival Special Purse`, 1999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/c65e28a04a404736c8c052b47e545088.jpg">
     <h3>Minimal Style Purse</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1260, `Minimal Style Purse`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1260, `Minimal Style Purse`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Pursewomen/cbcc8b52f390f61234260337ac4a32aa.jpg">
     <h3>Structured Fashion Purse</h3>
             <p class="price">₹2299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4464, `Structured Fashion Purse`, 2299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4464, `Structured Fashion Purse`, 2299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -749,21 +815,21 @@
     <img src="Folder2women/Pursewomen/d909adccbb838c7ffdee4e47e4482780.jpg">
     <h3>Premium Luxe Carry Purse</h3>
             <p class="price">₹3099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(1054, `Premium Luxe Carry Purse`, 3099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(1054, `Premium Luxe Carry Purse`, 3099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Sareewomen/5cdf13d30963d9baae48b4f269b1cafe.jpg">
     <h3>Elegant Silk Saree</h3>
             <p class="price">₹3499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7919, `Elegant Silk Saree`, 3499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7919, `Elegant Silk Saree`, 3499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sareewomen/068c96af263640357e2d4c4bce5ea0f9.jpg">
     <h3>Classic Cotton Saree</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8913, `Classic Cotton Saree`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8913, `Classic Cotton Saree`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -771,14 +837,14 @@
     <img src="Folder2women/Sareewomen/79c318b77172d6052bc1bb59bbda66d0.jpg">
     <h3>Designer Party Wear Saree</h3>
             <p class="price">₹4299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8585, `Designer Party Wear Saree`, 4299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8585, `Designer Party Wear Saree`, 4299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sareewomen/82badfbd6b747cd1943402ac18b1826a.jpg">
     <h3>Lightweight Georgette Saree</h3>
             <p class="price">₹2599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2430, `Lightweight Georgette Saree`, 2599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2430, `Lightweight Georgette Saree`, 2599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -786,14 +852,14 @@
     <img src="Folder2women/Sareewomen/42356d99aab0d02aac6d15d39c5e81de.jpg">
     <h3>Traditional Banarasi Saree</h3>
             <p class="price">₹4999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3448, `Traditional Banarasi Saree`, 4999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3448, `Traditional Banarasi Saree`, 4999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sareewomen/b0994412d4e59e50f0864fb2ba11f4e0.jpg">
     <h3>Festive Special Saree</h3>
             <p class="price">₹2799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7026, `Festive Special Saree`, 2799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7026, `Festive Special Saree`, 2799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -801,21 +867,21 @@
     <img src="Folder2women/Sareewomen/b9563219c90821f762df51626f14abf4.jpg">
     <h3>Premium Embroidered Saree</h3>
             <p class="price">₹5399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4713, `Premium Embroidered Saree`, 5399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4713, `Premium Embroidered Saree`, 5399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">15% OFF</span>
     <img src="Folder2women/Shirtwomen/824e5fb728c98bd012b7db2349f633ba.jpg">
     <h3>Classic Formal Shirt</h3>
             <p class="price">₹1299</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(4962, `Classic Formal Shirt`, 1299)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(4962, `Classic Formal Shirt`, 1299, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Shirtwomen/5718bbe0ede103cb7fe311a555bc707a.jpg">
     <h3>Casual Everyday Shirt</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2896, `Casual Everyday Shirt`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2896, `Casual Everyday Shirt`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -823,14 +889,14 @@
     <img src="Folder2women/Shirtwomen/79906c4e026166d9dfa065ffd842120a.jpg">
     <h3>Oversized Fashion Shirt</h3>
             <p class="price">₹1499</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2150, `Oversized Fashion Shirt`, 1499)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2150, `Oversized Fashion Shirt`, 1499, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Shirtwomen/73581463ceb9ec2ee0dc5e0a8ba4c11a.jpg">
     <h3>Striped Office Wear Shirt</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7615, `Striped Office Wear Shirt`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7615, `Striped Office Wear Shirt`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -838,14 +904,14 @@
     <img src="Folder2women/Shirtwomen/1195654811194413db31b86384b0f336.jpg">
     <h3>Premium Satin Finish Shirt</h3>
             <p class="price">₹1799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(9299, `Premium Satin Finish Shirt`, 1799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(9299, `Premium Satin Finish Shirt`, 1799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Shirtwomen/af3c501eeb9ff83289debe1ff3d82e82.jpg">
     <h3>Lightweight Summer Shirt</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(2963, `Lightweight Summer Shirt`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(2963, `Lightweight Summer Shirt`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -853,21 +919,21 @@
     <img src="Folder2women/Shirtwomen/e1dde468ba6f896658f6061546f116b5.jpg">
     <h3>Designer Printed Shirt</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3589, `Designer Printed Shirt`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3589, `Designer Printed Shirt`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 <div class="product-card">
     <span class="badge">20% OFF</span>
     <img src="Folder2women/Sandalwomen/1fc356ed343dd01bc4a315db5fcdfa76.jpg">
     <h3>Comfort Flat Sandals</h3>
             <p class="price">₹899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7567, `Comfort Flat Sandals`, 899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7567, `Comfort Flat Sandals`, 899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sandalwomen/59a524a3236cfd8ed0c54a4e6b2bfcd6.jpg">
     <h3>Casual Daily Wear Sandals</h3>
             <p class="price">₹799</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8402, `Casual Daily Wear Sandals`, 799)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8402, `Casual Daily Wear Sandals`, 799, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -875,7 +941,7 @@
     <img src="Folder2women/Sandalwomen/59e88c38f846834807785c8a12e27688.jpg">
     <h3>Stylish Strap Sandals</h3>
             <p class="price">₹1199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7011, `Stylish Strap Sandals`, 1199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7011, `Stylish Strap Sandals`, 1199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -883,14 +949,14 @@
     <img src="Folder2women/Sandalwomen/87e662cafc6935e25c9e9a1ee9e62484.jpg">
     <h3>Elegant Party Sandals</h3>
             <p class="price">₹1699</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8411, `Elegant Party Sandals`, 1699)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8411, `Elegant Party Sandals`, 1699, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sandalwomen/0564c4a0a09c7d1670698a30c446845b.jpg">
     <h3>Lightweight Walking Sandals</h3>
             <p class="price">₹999</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(7968, `Lightweight Walking Sandals`, 999)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(7968, `Lightweight Walking Sandals`, 999, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -898,21 +964,21 @@
     <img src="Folder2women/Sandalwomen/694cf7d60f07ff7ac6c9270f46659eb9.jpg">
     <h3>Trendy Platform Sandals</h3>
             <p class="price">₹1899</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8066, `Trendy Platform Sandals`, 1899)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8066, `Trendy Platform Sandals`, 1899, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sandalwomen/9852a97769a7d45ef599fe7d135ec45b.jpg">
     <h3>Minimal Design Sandals</h3>
             <p class="price">₹1099</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(6262, `Minimal Design Sandals`, 1099)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(6262, `Minimal Design Sandals`, 1099, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sandalwomen/109477b6a05b49fd516d139335629df6.jpg">
     <h3>Office Wear Sandals</h3>
             <p class="price">₹1399</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3479, `Office Wear Sandals`, 1399)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3479, `Office Wear Sandals`, 1399, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -920,14 +986,14 @@
     <img src="Folder2women/Sandalwomen/a20f13ef895b7b5e253124e844166cd2.jpg">
     <h3>Premium Leather Sandals</h3>
             <p class="price">₹2199</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8734, `Premium Leather Sandals`, 2199)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8734, `Premium Leather Sandals`, 2199, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
     <img src="Folder2women/Sandalwomen/a79ccc24eba6dc27a213f39148420e30.jpg">
     <h3>Casual Slip-On Sandals</h3>
             <p class="price">₹849</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(3437, `Casual Slip-On Sandals`, 849)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(3437, `Casual Slip-On Sandals`, 849, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
 <div class="product-card">
@@ -935,7 +1001,7 @@
     <img src="Folder2women/Sandalwomen/b1b2ddc106f427a5919d3dd099c4b9e8.jpg">
     <h3>Festival Special Sandals</h3>
             <p class="price">₹1599</p>
-            <button class="add-cart-btn" onclick="addToCartStatic(8453, `Festival Special Sandals`, 1599)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="add-cart-btn" onclick="addToCartStatic(8453, `Festival Special Sandals`, 1599, this)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
 </div>
 
         </div>
@@ -946,11 +1012,11 @@
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-column">
-            <h3>🧙 Wizard</h3>
-            <p>India's leading AI-powered fashion and electronics destination. Discover the latest trends with smart recommendations.</p>
-            <p><i class="fas fa-phone"></i> +91 1800 123 4567</p>
-            <p><i class="fas fa-envelope"></i> support@wizard.com</p>
-            <p><i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka, India</p>
+            <h3>Wizard</h3>
+            <p>India's AI-powered e-commerce platform offering the latest in fashion, electronics, and lifestyle products.</p>
+            <p><i class="fas fa-phone"></i> +91 7348016634</p>
+            <p><i class="fas fa-envelope"></i> support@wizardstore.in</p>
+            <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan, India</p>
             <div class="social-links">
                 <a href="#"><i class="fab fa-instagram"></i></a>
                 <a href="#"><i class="fab fa-twitter"></i></a>
@@ -959,32 +1025,32 @@
             </div>
         </div>
         <div class="footer-column">
-            <h3>Shop Categories</h3>
-            <p><a href="men.html">Men's Fashion</a></p>
-            <p><a href="women.html">Women's Fashion</a></p>
+            <h3>Shop</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">All Products</a></p>
+            <p><a href="men.html">Men's Collection</a></p>
+            <p><a href="women.html">Women's Collection</a></p>
             <p><a href="electronics.html">Electronics</a></p>
-            <p><a href="shop.html">Shoes & Accessories</a></p>
-            <p><a href="shop.html">New Arrivals</a></p>
         </div>
         <div class="footer-column">
-            <h3>Customer Service</h3>
-            <p><a href="contact.html">Help Center</a></p>
+            <h3>Help</h3>
             <p><a href="track.html">Track Order</a></p>
-            <p><a href="contact.html">Shipping & Returns</a></p>
+            <p><a href="contact.html">Contact Support</a></p>
+            <p><a href="#">Shipping & Returns</a></p>
             <p><a href="#">Privacy Policy</a></p>
             <p><a href="#">Terms & Conditions</a></p>
         </div>
         <div class="footer-column">
             <h3>Stay Updated</h3>
             <p>Subscribe to our newsletter for exclusive offers and updates.</p>
-            <div style="display: flex; margin-top: 15px;">
-                <input type="email" placeholder="Your email address" style="padding: 10px; border: none; outline: none; border-radius: 4px 0 0 4px; width: 100%;">
-                <button style="padding: 10px 15px; background: var(--primary); color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">Subscribe</button>
+            <div class="newsletter-bar">
+                <input type="email" placeholder="Your email">
+                <button>Subscribe</button>
             </div>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2024 Wizard E-Commerce. All Rights Reserved.</p>
+        <p>© 2026 Wizard E-Commerce. All Rights Reserved by Shivendu and Vishesh.</p>
         <div class="payment-methods">
             <span>💳 UPI</span>
             <span>💰 COD</span>
@@ -1021,13 +1087,15 @@
         <div class="bot-msg">
             <div class="msg-avatar">🤖</div>
             <div class="msg-content">
-                👋 Hi! I'm <strong>Wizzy</strong>, your AI shopping assistant!<br><br>
+                👋 Hey there! I'm <strong>Wizzy</strong> — your personal style advisor & shopping bestie! 🛍️✨<br><br>
                 I can help you with:<br>
-                • 📦 Track your order<br>
-                • 🛍️ Product recommendations<br>
+                • 🔥 Product recommendations & deals<br>
+                • 👕 Style & outfit advice<br>
+                • 📏 Size & fit guidance<br>
+                • 📦 Order tracking<br>
                 • 🔄 Returns & refunds<br>
                 • 💳 Payment info<br><br>
-                What can I help you with? 😊
+                What's on your mind? 😊
             </div>
         </div>
     </div>
