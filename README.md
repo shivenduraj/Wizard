@@ -1,7 +1,7 @@
 # 🧙 Wizard – AI Powered E-Commerce Platform
 **Group:** Aarohan | **B.Tech CSE Minor Project**  
 **Team:** Shivendu Raj · Vishesh Singh  
-**College:** Gorakhpur, Uttar Pradesh
+**College:** Jaipur
 ---
 ## 🚀 Project Overview
 Wizard is a full-stack, AI-powered e-commerce platform featuring:
